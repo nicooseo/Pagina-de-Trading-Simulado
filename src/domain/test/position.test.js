@@ -1,0 +1,54 @@
+import { describe, test, expect } from "@jest/globals";
+import { Asset } from "../asset.js";
+import { Position } from "../position.js";
+
+describe("Position", () => {
+  test("calcula correctamente el P&L positivo", () => {
+    const asset = new Asset("UYACC1", "Acción Uruguay 1", "ACCION", 150);
+    const position = new Position(asset, 10, 100); 
+
+    const pnl = position.getPnL(); 
+
+    expect(pnl).toBe(500);
+  });
+
+  test("lanza error si la posición no está bien inicializada", () => {
+    const asset = new Asset("TEST", "Test", "ACCION", 100);
+    const position = new Position(asset, undefined, 100);
+
+    expect(() => position.getPnL()).toThrow(
+      "La posición no está correctamente inicializada",
+    );
+  });
+
+  test("actualiza cantidad y costo promedio al comprar más", () => {
+    const asset = new Asset("UYACC2", "Acción Uruguay 2", "ACCION", 200);
+    const position = new Position(asset, 10, 100); 
+
+  
+    position.applyBuy(10, 200);
+
+    expect(position.quantity).toBe(20);
+
+ 
+    expect(position.avgPrice).toBe(150);
+  });
+
+  test("no permite vender más de lo que se tiene", () => {
+    const asset = new Asset("UYACC1", "Acción Uruguay 1", "ACCION", 150);
+    const position = new Position(asset, 5, 120);
+
+    expect(() => position.applySell(10)).toThrow(
+      "No se puede vender más cantidad de la que se tiene",
+    );
+  });
+
+  test("reduce cantidad al vender una parte", () => {
+    const asset = new Asset("UYACC1", "Acción Uruguay 1", "ACCION", 150);
+    const position = new Position(asset, 10, 120);
+
+    position.applySell(4);
+
+    expect(position.quantity).toBe(6);
+  });
+});

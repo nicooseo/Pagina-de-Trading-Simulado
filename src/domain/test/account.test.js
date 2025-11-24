@@ -1,0 +1,66 @@
+import { describe, test, expect } from "@jest/globals";
+import { Asset } from "../asset.js";
+import { Account } from "../account.js";
+
+describe("Account", () => {
+  test("realiza una compra simulada y actualiza saldo, posición e historial", () => {
+    const account = new Account("Cuenta simulada", "SIMULADO", 100000);
+
+    const asset = new Asset("UYBOND", "Bono Uruguay", "BONO", 1000);
+    const quantity = 10; 
+
+    account.buy(asset, quantity);
+
+
+    expect(account.getBalance()).toBe(90000);
+
+
+    const positions = account.getPositions();
+    expect(positions.length).toBe(1);
+
+    const position = positions[0];
+    expect(position.asset.symbol).toBe("UYBOND");
+    expect(position.quantity).toBe(10);
+    expect(position.avgPrice).toBe(1000);
+
+
+    const trades = account.getTrades();
+    expect(trades.length).toBe(1);
+
+    const trade = trades[0];
+    expect(trade.assetSymbol).toBe("UYBOND");
+    expect(trade.type).toBe("COMPRA");
+    expect(trade.quantity).toBe(10);
+    expect(trade.price).toBe(1000);
+    expect(trade.total).toBe(10000);
+    expect(trade.timestamp).toBeInstanceOf(Date);
+  });
+
+  test("no permite comprar con saldo insuficiente", () => {
+    const account = new Account("Cuenta simulada", "SIMULADO", 1000);
+
+    const asset = new Asset("UYACC1", "Acción Uruguay 1", "ACCION", 500);
+    const quantity = 5; 
+
+    expect(() => account.buy(asset, quantity)).toThrow(
+      "Saldo insuficiente para realizar la compra simulada",
+    );
+
+
+    expect(account.getPositions().length).toBe(0);
+    expect(account.getTrades().length).toBe(0);
+    expect(account.getBalance()).toBe(1000);
+  });
+
+  test("no permite comprar cantidad inválida", () => {
+    const account = new Account("Cuenta simulada", "SIMULADO", 10000);
+    const asset = new Asset("TEST", "Test", "ACCION", 100);
+
+    expect(() => account.buy(asset, 0)).toThrow(
+      "La cantidad a comprar debe ser mayor a 0",
+    );
+    expect(() => account.buy(asset, -5)).toThrow(
+      "La cantidad a comprar debe ser mayor a 0",
+    );
+  });
+});
