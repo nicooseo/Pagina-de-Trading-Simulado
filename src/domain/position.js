@@ -1,11 +1,9 @@
 export class Position {
   constructor(asset, quantity, avgPrice) {
-
     this.asset = asset;
     this.quantity = quantity;
     this.avgPrice = avgPrice;
   }
-
 
   getPnL() {
     if (
@@ -18,7 +16,6 @@ export class Position {
 
     return (this.asset.price - this.avgPrice) * this.quantity;
   }
-
 
   applyBuy(quantity, price) {
     if (quantity <= 0 || price <= 0) {
@@ -35,7 +32,6 @@ export class Position {
     this.quantity = nuevaCantidad;
     this.avgPrice = nuevoPromedio;
   }
-
 
   applySell(quantity) {
     if (quantity <= 0) {

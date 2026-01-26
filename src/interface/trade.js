@@ -1,64 +1,64 @@
 import { Account } from "../domain/account.js";
 import { Asset } from "../domain/asset.js";
 
+let assetNameEl = document.getElementById("asset-name");
+let assetDetailEl = document.getElementById("asset-detail");
+let balanceEl = document.getElementById("balance");
+let topBalanceEl = document.getElementById("top-balance");
+let portfolioValueEl = document.getElementById("portfolio-value");
+let positionsList = document.getElementById("positions-list");
+let tradesList = document.getElementById("trades-list");
+let alerts = document.getElementById("alerts");
+let assetListEl = document.getElementById("asset-list");
+let assetSearchEl = document.getElementById("asset-search");
+let compareSection = document.getElementById("compare-section");
+let btnClearCompare = document.getElementById("btn-clear-compare");
+let assetPriceMainEl = document.getElementById("asset-price-main");
+let fundsAmountEl = document.getElementById("funds-amount");
+let btnDeposit = document.getElementById("btn-deposit");
+let btnWithdraw = document.getElementById("btn-withdraw");
+let btnExportCsv = document.getElementById("btn-export-csv");
 
-var assetNameEl = document.getElementById("asset-name");
-var assetDetailEl = document.getElementById("asset-detail");
-var balanceEl = document.getElementById("balance");
-var topBalanceEl = document.getElementById("top-balance");
-var portfolioValueEl = document.getElementById("portfolio-value");
-var positionsList = document.getElementById("positions-list");
-var tradesList = document.getElementById("trades-list");
-var alerts = document.getElementById("alerts");
-var assetListEl = document.getElementById("asset-list");
-var assetSearchEl = document.getElementById("asset-search");
-var compareSection = document.getElementById("compare-section");
-var btnClearCompare = document.getElementById("btn-clear-compare");
-var assetPriceMainEl = document.getElementById("asset-price-main");
-var fundsAmountEl = document.getElementById("funds-amount");
-var btnDeposit = document.getElementById("btn-deposit");
-var btnWithdraw = document.getElementById("btn-withdraw");
-var btnExportCsv = document.getElementById("btn-export-csv");
-
-
-var cryptoAssets = [
-  { symbol: "BTC", name: "Bitcoin", type: "CRYPTO", price: 60000 },
+let cryptoAssets = [
+  { symbol: "BTC", name: "Bitcoin", type: "CRYPTO", price: 80000 },
   { symbol: "ETH", name: "Ethereum", type: "CRYPTO", price: 3500 },
   { symbol: "LTC", name: "Litecoin", type: "CRYPTO", price: 85 },
   { symbol: "XRP", name: "Ripple", type: "CRYPTO", price: 0.6 },
   { symbol: "ADA", name: "Cardano", type: "CRYPTO", price: 0.95 },
-  { symbol: "DOGE", name: "Dogecoin", type: "CRYPTO", price: 0.08 }
+  { symbol: "DOGE", name: "Dogecoin", type: "CRYPTO", price: 0.08 },
 ];
 
+let compareList = [];
 
-var compareList = [];
-
-
-var rawSelected = localStorage.getItem("selectedInstrument");
-var selected = null;
+let rawSelected = localStorage.getItem("selectedInstrument");
+let selected = null;
 if (rawSelected) {
-  try { selected = JSON.parse(rawSelected); } catch (e) { selected = null; }
+  try {
+    selected = JSON.parse(rawSelected);
+  } catch {
+    selected = null;
+  }
 }
 
-
-var DEFAULT_BALANCE = 10000;
-var ACCOUNT_STORAGE_KEY = "simAccount";
-var account = null;
-
+let DEFAULT_BALANCE = 10000;
+let ACCOUNT_STORAGE_KEY = "simAccount";
+let account = null;
 
 function formatCurrency(v) {
   return "$ " + Number(v).toFixed(2);
 }
 
 function appendAlert(message, type) {
-  var wrapper = document.createElement("div");
+  let wrapper = document.createElement("div");
   wrapper.innerHTML = [
-    '<div class="alert alert-' + type + ' alert-dismissible fade show" role="alert">',
+    '<div class="alert alert-' +
+      type +
+      ' alert-dismissible fade show" role="alert">',
     "  <div>" + message + "</div>",
     '  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
-    "</div>"
+    "</div>",
   ].join("");
-  var alertEl = wrapper.firstChild;
+  let alertEl = wrapper.firstChild;
   alerts.appendChild(alertEl);
   setTimeout(function () {
     alertEl.classList.add("fade-out");
@@ -68,10 +68,9 @@ function appendAlert(message, type) {
   }, 2500);
 }
 
-
 function saveAccountToStorage() {
   try {
-    var plain = {
+    let plain = {
       name: account.name,
       mode: account.mode,
       balance: account.balance,
@@ -81,10 +80,10 @@ function saveAccountToStorage() {
             symbol: p.asset.symbol,
             name: p.asset.name,
             type: p.asset.type,
-            price: p.asset.price
+            price: p.asset.price,
           },
           quantity: p.quantity,
-          avgPrice: p.avgPrice
+          avgPrice: p.avgPrice,
         };
       }),
       trades: account.getTrades().map(function (t) {
@@ -94,9 +93,9 @@ function saveAccountToStorage() {
           quantity: t.quantity,
           price: t.price,
           total: t.total,
-          timestamp: t.timestamp
+          timestamp: t.timestamp,
         };
-      })
+      }),
     };
     localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(plain));
   } catch (e) {
@@ -104,11 +103,12 @@ function saveAccountToStorage() {
   }
 }
 
+// eslint-disable-next-line max-statements
 function loadAccountFromStorage() {
-  var raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
+  let raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
   if (!raw) {
-    var iniRaw = localStorage.getItem("initialSimBalance");
-    var ini = parseFloat(iniRaw);
+    let iniRaw = localStorage.getItem("initialSimBalance");
+    let ini = parseFloat(iniRaw);
     if (isNaN(ini) || ini <= 0) {
       ini = DEFAULT_BALANCE;
     }
@@ -117,14 +117,19 @@ function loadAccountFromStorage() {
     return;
   }
   try {
-    var obj = JSON.parse(raw);
-    var bal = typeof obj.balance === "number" ? obj.balance : DEFAULT_BALANCE;
+    let obj = JSON.parse(raw);
+    let bal = typeof obj.balance === "number" ? obj.balance : DEFAULT_BALANCE;
     account = new Account(obj.name || "Cuenta", obj.mode || "SIMULADO", bal);
 
     if (Array.isArray(obj.positions)) {
       obj.positions.forEach(function (p) {
-        var a = new Asset(p.asset.symbol, p.asset.name, p.asset.type, p.asset.price);
-        var pos = {
+        let a = new Asset(
+          p.asset.symbol,
+          p.asset.name,
+          p.asset.type,
+          p.asset.price,
+        );
+        let pos = {
           asset: a,
           quantity: p.quantity,
           avgPrice: p.avgPrice,
@@ -132,15 +137,15 @@ function loadAccountFromStorage() {
             return (this.asset.price - this.avgPrice) * this.quantity;
           },
           applyBuy: function (q, price) {
-            var totalAct = this.quantity * this.avgPrice;
-            var totalNew = q * price;
-            var newQty = this.quantity + q;
+            let totalAct = this.quantity * this.avgPrice;
+            let totalNew = q * price;
+            let newQty = this.quantity + q;
             this.avgPrice = (totalAct + totalNew) / newQty;
             this.quantity = newQty;
           },
           applySell: function (q) {
             this.quantity = this.quantity - q;
-          }
+          },
         };
         account.getPositions().push(pos);
       });
@@ -152,8 +157,8 @@ function loadAccountFromStorage() {
     }
   } catch (e) {
     console.error("Error leyendo cuenta de storage, creando nueva", e);
-    var ini2Raw = localStorage.getItem("initialSimBalance");
-    var ini2 = parseFloat(ini2Raw);
+    let ini2Raw = localStorage.getItem("initialSimBalance");
+    let ini2 = parseFloat(ini2Raw);
     if (isNaN(ini2) || ini2 <= 0) {
       ini2 = DEFAULT_BALANCE;
     }
@@ -162,16 +167,14 @@ function loadAccountFromStorage() {
   }
 }
 
-
-var currentAsset = null;
-
+let currentAsset = null;
 
 function renderAssetList(filter) {
   assetListEl.innerHTML = "";
-  var arr = cryptoAssets.slice();
+  let arr = cryptoAssets.slice();
   if (filter) {
-    var f = filter.toLowerCase();
-    var tmp = [];
+    let f = filter.toLowerCase();
+    let tmp = [];
     arr.forEach(function (a) {
       if (
         a.symbol.toLowerCase().indexOf(f) !== -1 ||
@@ -184,39 +187,47 @@ function renderAssetList(filter) {
   }
 
   if (arr.length === 0) {
-    var liEmpty = document.createElement("li");
+    let liEmpty = document.createElement("li");
     liEmpty.className = "list-group-item text-muted";
     liEmpty.innerText = "No se encontraron activos.";
     assetListEl.appendChild(liEmpty);
     return;
   }
 
+  // eslint-disable-next-line max-statements
   arr.forEach(function (a) {
-    var li = document.createElement("li");
-    li.className = "list-group-item d-flex justify-content-between align-items-start";
+    let li = document.createElement("li");
+    li.className =
+      "list-group-item d-flex justify-content-between align-items-start";
     li.innerHTML =
-      '<div>' +
-      '<div class="fw-semibold">' + a.symbol + " — " + a.name + "</div>" +
-      '<div class="small-muted">Precio: ' + formatCurrency(a.price) + "</div>" +
+      "<div>" +
+      '<div class="fw-semibold">' +
+      a.symbol +
+      " — " +
+      a.name +
+      "</div>" +
+      '<div class="small-muted">Precio: ' +
+      formatCurrency(a.price) +
+      "</div>" +
       "</div>";
 
-    var actions = document.createElement("div");
+    let actions = document.createElement("div");
 
-    var btnBuyLocal = document.createElement("button");
+    let btnBuyLocal = document.createElement("button");
     btnBuyLocal.className = "btn btn-sm btn-success me-1";
     btnBuyLocal.innerHTML = '<span class="bi bi-cart-plus"></span> Comprar';
     btnBuyLocal.addEventListener("click", function () {
       buyAsset(a.symbol);
     });
 
-    var btnSellLocal = document.createElement("button");
+    let btnSellLocal = document.createElement("button");
     btnSellLocal.className = "btn btn-sm btn-danger me-1";
     btnSellLocal.innerHTML = '<span class="bi bi-cash-coin"></span> Vender';
     btnSellLocal.addEventListener("click", function () {
       sellAsset(a.symbol);
     });
 
-    var btnCmp = document.createElement("button");
+    let btnCmp = document.createElement("button");
     btnCmp.className = "btn btn-sm btn-outline-secondary";
     btnCmp.innerHTML = '<span class="bi bi-bar-chart"></span> Comparar';
     btnCmp.addEventListener("click", function () {
@@ -231,10 +242,9 @@ function renderAssetList(filter) {
   });
 }
 
-
 function selectAsset(sym) {
-  var found = null;
-  for (var i = 0; i < cryptoAssets.length; i++) {
+  let found = null;
+  for (let i = 0; i < cryptoAssets.length; i++) {
     if (cryptoAssets[i].symbol === sym) {
       found = cryptoAssets[i];
       break;
@@ -247,12 +257,12 @@ function selectAsset(sym) {
 
   currentAsset = new Asset(found.symbol, found.name, found.type, found.price);
   assetNameEl.innerText = currentAsset.symbol + " — " + currentAsset.name;
-  assetDetailEl.innerText = "Criptomoneda utilizada para simulación de operaciones.";
+  assetDetailEl.innerText =
+    "Criptomoneda utilizada para simulación de operaciones.";
   if (assetPriceMainEl) {
     assetPriceMainEl.innerText = formatCurrency(currentAsset.price);
   }
 }
-
 
 function addToCompare(sym) {
   if (compareList.indexOf(sym) !== -1) {
@@ -260,7 +270,10 @@ function addToCompare(sym) {
     return;
   }
   if (compareList.length >= 2) {
-    appendAlert("Máximo 2 activos para comparar. Limpiar para agregar otros.", "warning");
+    appendAlert(
+      "Máximo 2 activos para comparar. Limpiar para agregar otros.",
+      "warning",
+    );
     return;
   }
   compareList.push(sym);
@@ -280,9 +293,9 @@ function renderCompare() {
     return;
   }
 
-  var items = [];
+  let items = [];
   compareList.forEach(function (s) {
-    for (var i = 0; i < cryptoAssets.length; i++) {
+    for (let i = 0; i < cryptoAssets.length; i++) {
       if (cryptoAssets[i].symbol === s) {
         items.push(cryptoAssets[i]);
         break;
@@ -291,19 +304,25 @@ function renderCompare() {
   });
 
   items.forEach(function (it) {
-    var card = document.createElement("div");
+    let card = document.createElement("div");
     card.className = "card p-2";
     card.style.minWidth = "140px";
     card.innerHTML =
-      '<div class="fw-semibold">' + it.symbol + "</div>" +
-      '<div class="small-muted">' + it.name + "</div>" +
-      '<div class="mt-2">' + formatCurrency(it.price) + "</div>";
+      '<div class="fw-semibold">' +
+      it.symbol +
+      "</div>" +
+      '<div class="small-muted">' +
+      it.name +
+      "</div>" +
+      '<div class="mt-2">' +
+      formatCurrency(it.price) +
+      "</div>";
     compareSection.appendChild(card);
   });
 
   if (items.length === 2) {
-    var ratio = items[0].price / items[1].price;
-    var rdiv = document.createElement("div");
+    let ratio = items[0].price / items[1].price;
+    let rdiv = document.createElement("div");
     rdiv.className = "mt-2 w-100";
     rdiv.innerHTML =
       '<div class="small-muted">Relación ' +
@@ -317,43 +336,57 @@ function renderCompare() {
   }
 }
 
-
 function buyAsset(sym) {
-  var found = null;
-  for (var i = 0; i < cryptoAssets.length; i++) {
-    if (cryptoAssets[i].symbol === sym) { found = cryptoAssets[i]; break; }
+  let found = null;
+  for (let i = 0; i < cryptoAssets.length; i++) {
+    if (cryptoAssets[i].symbol === sym) {
+      found = cryptoAssets[i];
+      break;
+    }
   }
   if (!found) {
     appendAlert("Activo no encontrado: " + sym, "danger");
     return;
   }
-  var req = { action: "BUY", symbol: found.symbol, name: found.name, price: found.price };
+  let req = {
+    action: "BUY",
+    symbol: found.symbol,
+    name: found.name,
+    price: found.price,
+  };
   localStorage.setItem("orderRequest", JSON.stringify(req));
   window.location.href = "./order.html";
 }
 
 function sellAsset(sym) {
-  var found = null;
-  for (var i = 0; i < cryptoAssets.length; i++) {
-    if (cryptoAssets[i].symbol === sym) { found = cryptoAssets[i]; break; }
+  let found = null;
+  for (let i = 0; i < cryptoAssets.length; i++) {
+    if (cryptoAssets[i].symbol === sym) {
+      found = cryptoAssets[i];
+      break;
+    }
   }
   if (!found) {
     appendAlert("Activo no encontrado: " + sym, "danger");
     return;
   }
-  var req = { action: "SELL", symbol: found.symbol, name: found.name, price: found.price };
+  let req = {
+    action: "SELL",
+    symbol: found.symbol,
+    name: found.name,
+    price: found.price,
+  };
   localStorage.setItem("orderRequest", JSON.stringify(req));
   window.location.href = "./order.html";
 }
 
-
 function renderPositions() {
   positionsList.innerHTML = "";
-  var pos = account.getPositions();
-  var total = 0;
+  let pos = account.getPositions();
+  let total = 0;
 
   if (pos.length === 0) {
-    var li0 = document.createElement("li");
+    let li0 = document.createElement("li");
     li0.className = "list-group-item text-muted";
     li0.innerText = "No hay posiciones abiertas.";
     positionsList.appendChild(li0);
@@ -362,19 +395,31 @@ function renderPositions() {
   }
 
   pos.forEach(function (p) {
-    var value = p.asset.price * p.quantity;
+    let value = p.asset.price * p.quantity;
     total += value;
-    var li = document.createElement("li");
-    li.className = "list-group-item d-flex justify-content-between align-items-start";
+    let li = document.createElement("li");
+    li.className =
+      "list-group-item d-flex justify-content-between align-items-start";
     li.innerHTML =
-      '<div>' +
-      '<div class="fw-semibold">' + p.asset.symbol + " — " + p.asset.name + "</div>" +
-      '<div class="small-muted">Cantidad: ' + p.quantity +
-      " · Costo promedio: $ " + p.avgPrice.toFixed(2) + "</div>" +
+      "<div>" +
+      '<div class="fw-semibold">' +
+      p.asset.symbol +
+      " — " +
+      p.asset.name +
+      "</div>" +
+      '<div class="small-muted">Cantidad: ' +
+      p.quantity +
+      " · Costo promedio: $ " +
+      p.avgPrice.toFixed(2) +
+      "</div>" +
       "</div>" +
       '<div class="text-end">' +
-      "<div>" + formatCurrency(value) + "</div>" +
-      '<div class="small-muted">P&L: $ ' + p.getPnL().toFixed(2) + "</div>" +
+      "<div>" +
+      formatCurrency(value) +
+      "</div>" +
+      '<div class="small-muted">P&L: $ ' +
+      p.getPnL().toFixed(2) +
+      "</div>" +
       "</div>";
     positionsList.appendChild(li);
   });
@@ -384,58 +429,97 @@ function renderPositions() {
 
 function renderTrades() {
   tradesList.innerHTML = "";
-  var trades = account.getTrades();
+  let trades = account.getTrades();
   if (trades.length === 0) {
-    var li0 = document.createElement("li");
+    let li0 = document.createElement("li");
     li0.className = "list-group-item text-muted";
     li0.innerText = "No hay operaciones registradas.";
     tradesList.appendChild(li0);
     return;
   }
 
-  for (var i = trades.length - 1; i >= 0; i--) {
-    var t = trades[i];
-    var li = document.createElement("li");
+  for (let i = trades.length - 1; i >= 0; i--) {
+    let t = trades[i];
+    let li = document.createElement("li");
     li.className = "list-group-item";
-    var ts = new Date(t.timestamp).toLocaleString();
+    let ts = new Date(t.timestamp).toLocaleString();
     li.innerHTML =
       '<div class="d-flex justify-content-between">' +
-      '<div>' +
-      "<div><strong>" + t.type + "</strong> " + (t.assetSymbol || "-") + "</div>" +
-      '<div class="small-muted">Cantidad: ' + (t.quantity || 0) +
-      " · Precio: $ " + (t.price ? t.price.toFixed(2) : "0.00") + "</div>" +
+      "<div>" +
+      "<div><strong>" +
+      t.type +
+      "</strong> " +
+      (t.assetSymbol || "-") +
+      "</div>" +
+      '<div class="small-muted">Cantidad: ' +
+      (t.quantity || 0) +
+      " · Precio: $ " +
+      (t.price ? t.price.toFixed(2) : "0.00") +
+      "</div>" +
       "</div>" +
       '<div class="text-end small-muted">' +
       ts +
-      "<div>" + formatCurrency(t.total || 0) + "</div>" +
+      "<div>" +
+      formatCurrency(t.total || 0) +
+      "</div>" +
       "</div>" +
       "</div>";
     tradesList.appendChild(li);
   }
 }
 
+// eslint-disable-next-line max-statements
 function renderBalance() {
-  var v = formatCurrency(account.getBalance());
-  if (balanceEl) { balanceEl.innerText = v; }
-  if (topBalanceEl) { topBalanceEl.innerText = v; }
+  let v = formatCurrency(account.getBalance());
+  if (balanceEl) {
+    balanceEl.innerText = v;
+  }
+  if (topBalanceEl) {
+    topBalanceEl.innerText = v;
+  }
+
+  let portfolioValueCardEl = document.getElementById("portfolio-value-card");
+  let portfolioQtyCardEl = document.getElementById("portfolio-qty-card");
+  let tradesCountEl = document.getElementById("trades-count");
+  let assetCountCarteraEl = document.getElementById("asset-count-cartera");
+
+  if (portfolioValueCardEl) {
+    let total = 0;
+    account.getPositions().forEach(function (p) {
+      total += p.asset.price * p.quantity;
+    });
+    portfolioValueCardEl.innerText = formatCurrency(total);
+  }
+
+  if (portfolioQtyCardEl) {
+    portfolioQtyCardEl.innerText =
+      account.getPositions().length + " posiciones";
+  }
+
+  if (tradesCountEl) {
+    tradesCountEl.innerText = account.getTrades().length;
+  }
+
+  if (assetCountCarteraEl) {
+    assetCountCarteraEl.innerText = cryptoAssets.length;
+  }
 }
 
-
 function depositFunds() {
-  var vRaw = fundsAmountEl.value.trim();
-  var v = parseFloat(vRaw);
+  let vRaw = fundsAmountEl.value.trim();
+  let v = parseFloat(vRaw);
   if (isNaN(v) || v <= 0) {
     appendAlert("Ingrese un monto válido para depositar.", "danger");
     return;
   }
   account.balance = account.balance + v;
-  var trade = {
+  let trade = {
     assetSymbol: "-",
     type: "DEPOSITO",
     quantity: 0,
     price: 0,
     total: v,
-    timestamp: new Date()
+    timestamp: new Date(),
   };
   account.getTrades().push(trade);
   saveAccountToStorage();
@@ -445,9 +529,10 @@ function depositFunds() {
   appendAlert("Depósito registrado correctamente.", "success");
 }
 
+// eslint-disable-next-line max-statements
 function withdrawFunds() {
-  var vRaw = fundsAmountEl.value.trim();
-  var v = parseFloat(vRaw);
+  let vRaw = fundsAmountEl.value.trim();
+  let v = parseFloat(vRaw);
   if (isNaN(v) || v <= 0) {
     appendAlert("Ingrese un monto válido para retirar.", "danger");
     return;
@@ -457,13 +542,13 @@ function withdrawFunds() {
     return;
   }
   account.balance = account.balance - v;
-  var trade = {
+  let trade = {
     assetSymbol: "-",
     type: "RETIRO",
     quantity: 0,
     price: 0,
     total: v,
-    timestamp: new Date()
+    timestamp: new Date(),
   };
   account.getTrades().push(trade);
   saveAccountToStorage();
@@ -473,37 +558,32 @@ function withdrawFunds() {
   appendAlert("Retiro registrado correctamente.", "success");
 }
 
-
+// eslint-disable-next-line max-statements
 function exportTradesToCsv() {
-  var trades = account.getTrades();
+  let trades = account.getTrades();
   if (!trades || trades.length === 0) {
     appendAlert("No hay operaciones para exportar.", "info");
     return;
   }
 
-  var lines = [];
+  let lines = [];
   lines.push("tipo,activo,cantidad,precio,total,fecha");
   trades.forEach(function (t) {
-    var tipo = t.type || "";
-    var act = t.assetSymbol || "";
-    var qty = t.quantity || 0;
-    var price = t.price || 0;
-    var total = t.total || 0;
-    var fecha = t.timestamp ? new Date(t.timestamp).toISOString() : "";
-    var line =
-      tipo + "," +
-      act + "," +
-      qty + "," +
-      price + "," +
-      total + "," +
-      fecha;
+    let tipo = t.type || "";
+    let act = t.assetSymbol || "";
+    let qty = t.quantity || 0;
+    let price = t.price || 0;
+    let total = t.total || 0;
+    let fecha = t.timestamp ? new Date(t.timestamp).toISOString() : "";
+    let line =
+      tipo + "," + act + "," + qty + "," + price + "," + total + "," + fecha;
     lines.push(line);
   });
 
-  var csvContent = lines.join("\n");
-  var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  var url = URL.createObjectURL(blob);
-  var link = document.createElement("a");
+  let csvContent = lines.join("\n");
+  let blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  let url = URL.createObjectURL(blob);
+  let link = document.createElement("a");
   link.href = url;
   link.download = "historial_operaciones.csv";
   document.body.appendChild(link);
@@ -512,19 +592,18 @@ function exportTradesToCsv() {
   URL.revokeObjectURL(url);
 }
 
-
 assetSearchEl.addEventListener("input", function () {
-  var v = assetSearchEl.value.trim();
+  let v = assetSearchEl.value.trim();
   renderAssetList(v);
 });
 
-
+// eslint-disable-next-line max-statements
 function init() {
   loadAccountFromStorage();
 
   if (selected && selected.name) {
-    var foundSym = null;
-    for (var i = 0; i < cryptoAssets.length; i++) {
+    let foundSym = null;
+    for (let i = 0; i < cryptoAssets.length; i++) {
       if (
         cryptoAssets[i].name.toLowerCase() === selected.name.toLowerCase() ||
         cryptoAssets[i].symbol.toLowerCase() === selected.name.toLowerCase()

@@ -68,7 +68,7 @@
   </nav>
 
   <div class="tab-content" id="nav-tabContent">
-    <!-- TAB 1: SIMULACIÓN / PANTALLA DE INICIO -->
+    <!-- TAB 1: PANTALLA DE INICIO / BIENVENIDA -->
     <div
       class="tab-pane fade show active"
       id="nav-add-country"
@@ -81,7 +81,7 @@
 
       <div class="container shadow bg-white rounded-4 sim-card mt-2">
         <div class="row g-0">
-          <!-- Panel visual -->
+          <!-- Panel visual / Hero -->
           <div class="col-md-5 p-0 hero-panel rounded-start-4 d-flex align-items-center">
             <div class="hero-content p-4">
               <span class="hero-badge">Simulación de inversiones</span>
@@ -93,40 +93,36 @@
                 ver tu cartera y analizar un historial de operaciones en un entorno sencillo.
               </p>
               <ul class="hero-list mt-3">
-                <li>Explorá un listado de activos con precios simulados.</li>
-                <li>Registrá compras y ventas para ver cómo se mueve tu cartera.</li>
-                <li>Consultá tu historial de operaciones en todo momento.</li>
+                <li>✅ Explorá un listado de activos con precios simulados.</li>
+                <li>✅ Registrá compras y ventas para ver cómo se mueve tu cartera.</li>
+                <li>✅ Consultá tu historial de operaciones en todo momento.</li>
               </ul>
             </div>
           </div>
 
-          <!-- Panel derecho: acceso al simulador -->
+          <!-- Panel derecho: Acceso al simulador -->
           <div class="col-md-7 pt-3 px-4 py-4 login-panel">
             <h1 class="title mb-2">Comenzar a usar el simulador</h1>
             <p class="subtitle">
-              Ingresá al simulador de trading para ver tu saldo virtual, operar con
-              distintos activos y revisar posiciones e historial en una misma pantalla.
+              Ingresá al simulador de trading para operar con distintos activos,
+              ver tu saldo virtual, revisar posiciones e historial en una misma pantalla.
             </p>
 
-            
-
-              <div class="d-grid d-sm-flex justify-content-sm-start mt-4">
-                <a
-                  href="trade.html"
-                  class="btn btn-primary px-4 py-2 fw-semibold"
-                >
-                  Ingresar al simulador
-                </a>
-              </div>
-
-              
+            <div class="d-grid d-sm-flex justify-content-sm-start mt-4">
+              <a
+                href="trade.html"
+                class="btn btn-primary px-4 py-2 fw-semibold"
+                role="button"
+              >
+                🚀 Ingresar al simulador
+              </a>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: DESCRIPCIÓN DE CARTERA / HISTORIAL -->
+    <!-- TAB 2: INFORMACIÓN Y GUÍA -->
     <div
       class="tab-pane fade"
       id="nav-countries-list"
@@ -135,34 +131,42 @@
     >
       <div class="container mt-4 mb-5">
         <div class="shadow bg-white rounded-4 p-4 sim-card">
-          <h1 class="title mb-3">Cartera e historial (visión general)</h1>
+          <h1 class="title mb-3">ℹ️ Guía del Simulador</h1>
           <p class="subtitle">
-            En la pantalla principal del simulador vas a encontrar tres bloques clave:
+            En la pantalla principal del simulador encontrarás tres secciones clave:
           </p>
 
-          <ul class="mt-2">
-            <li class="mb-2">
-              <strong>Listado de activos:</strong> panel donde se muestran distintos
-              instrumentos (por ejemplo, criptomonedas) con su precio simulado y
-              botones para comprar o vender.
-            </li>
-            <li class="mb-2">
-              <strong>Resumen de cuenta y comparación:</strong> sección central con
-              saldo disponible, valor estimado de cartera y un panel para comparar activos.
-            </li>
-            <li class="mb-2">
-              <strong>Posiciones e historial:</strong> columna derecha donde se listan
-              las posiciones abiertas (cantidad, precio promedio, P&amp;L) y el historial
-              de operaciones realizadas.
-            </li>
-          </ul>
+          <div class="mt-4">
+            <h5 class="mb-2">📊 1. Listado de Activos</h5>
+            <p class="text-muted">
+              Panel izquierdo donde se muestran distintos instrumentos (criptomonedas)
+              con su precio simulado actual. Cada activo tiene botones para
+              <strong>Comprar</strong> o <strong>Vender</strong>.
+            </p>
 
-          <p class="mt-3 mb-0">
-            Toda la información se actualiza a medida que ejecutás operaciones desde
-            el simulador. El objetivo es poder visualizar de forma simple el impacto
-            de cada compra o venta sobre el saldo y la cartera, manteniendo un registro
-            ordenado de las transacciones realizadas.
-          </p>
+            <h5 class="mb-2 mt-4">💼 2. Resumen de Cuenta</h5>
+            <p class="text-muted">
+              Sección central que muestra tu saldo disponible, valor total de tu cartera,
+              y un panel para <strong>comparar hasta 2 activos</strong> en tiempo real.
+            </p>
+
+            <h5 class="mb-2 mt-4">📈 3. Posiciones e Historial</h5>
+            <p class="text-muted">
+              Columna derecha con dos sub-secciones:
+            </p>
+            <ul class="text-muted">
+              <li><strong>Mis Posiciones:</strong> lista de activos que posees, con cantidad,
+              precio promedio y P&L (ganancia/pérdida).</li>
+              <li><strong>Historial:</strong> todas tus operaciones (compras, ventas, depósitos,
+              retiros) con opción de exportar a CSV.</li>
+            </ul>
+          </div>
+
+          <div class="alert alert-info mt-4">
+            <strong>💡 Tip:</strong> Toda la información se actualiza en tiempo real.
+            El objetivo es ver el impacto inmediato de cada operación y mantener
+            un registro ordenado de tus transacciones.
+          </div>
         </div>
       </div>
     </div>

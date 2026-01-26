@@ -5,9 +5,9 @@ import { Position } from "../position.js";
 describe("Position", () => {
   test("calcula correctamente el P&L positivo", () => {
     const asset = new Asset("UYACC1", "Acción Uruguay 1", "ACCION", 150);
-    const position = new Position(asset, 10, 100); 
+    const position = new Position(asset, 10, 100);
 
-    const pnl = position.getPnL(); 
+    const pnl = position.getPnL();
 
     expect(pnl).toBe(500);
   });
@@ -23,14 +23,12 @@ describe("Position", () => {
 
   test("actualiza cantidad y costo promedio al comprar más", () => {
     const asset = new Asset("UYACC2", "Acción Uruguay 2", "ACCION", 200);
-    const position = new Position(asset, 10, 100); 
+    const position = new Position(asset, 10, 100);
 
-  
     position.applyBuy(10, 200);
 
     expect(position.quantity).toBe(20);
 
- 
     expect(position.avgPrice).toBe(150);
   });
 
@@ -50,5 +48,27 @@ describe("Position", () => {
     position.applySell(4);
 
     expect(position.quantity).toBe(6);
+  });
+
+  test("no permite vender cantidad menor o igual a 0", () => {
+    const asset = new Asset("UYACC1", "Acción Uruguay 1", "ACCION", 150);
+    const position = new Position(asset, 10, 120);
+    expect(() => position.applySell(0)).toThrow(
+      "La cantidad a vender debe ser mayor a 0",
+    );
+    expect(() => position.applySell(-3)).toThrow(
+      "La cantidad a vender debe ser mayor a 0",
+    );
+  });
+
+  test("applyBuy valida cantidad y precio mayores a 0", () => {
+    const asset = new Asset("UYACC3", "Acción Uruguay 3", "ACCION", 300);
+    const position = new Position(asset, 5, 250);
+    expect(() => position.applyBuy(0, 300)).toThrow(
+      "La cantidad y el precio de compra deben ser mayores a 0",
+    );
+    expect(() => position.applyBuy(2, 0)).toThrow(
+      "La cantidad y el precio de compra deben ser mayores a 0",
+    );
   });
 });

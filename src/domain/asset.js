@@ -1,9 +1,9 @@
 export class Asset {
   constructor(symbol, name, type, price) {
-    this.symbol = symbol; 
-    this.name = name; 
-    this.type = type; 
-    this.price = price; 
+    this.symbol = symbol;
+    this.name = name;
+    this.type = type;
+    this.price = price;
   }
 
   isValid() {

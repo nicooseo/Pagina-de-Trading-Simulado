@@ -2,12 +2,11 @@ import { Position } from "./position.js";
 
 export class Account {
   constructor(name, mode, initialBalance) {
-
     this.name = name;
     this.mode = mode;
     this.balance = initialBalance;
-    this.positions = []; 
-    this.trades = []; 
+    this.positions = [];
+    this.trades = [];
   }
 
   getBalance() {
@@ -22,11 +21,9 @@ export class Account {
     return this.trades;
   }
 
-
   findPositionBySymbol(symbol) {
     return this.positions.find((p) => p.asset.symbol === symbol);
   }
-
 
   buy(asset, quantity) {
     if (!asset) {
@@ -43,9 +40,7 @@ export class Account {
       throw new Error("Saldo insuficiente para realizar la compra simulada");
     }
 
-
     this.balance = this.balance - total;
-
 
     let position = this.findPositionBySymbol(asset.symbol);
 
@@ -55,7 +50,6 @@ export class Account {
     } else {
       position.applyBuy(quantity, asset.price);
     }
-
 
     const trade = {
       assetSymbol: asset.symbol,
