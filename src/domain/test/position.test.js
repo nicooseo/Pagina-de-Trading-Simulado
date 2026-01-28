@@ -27,9 +27,9 @@ describe("Position", () => {
 
     position.applyBuy(10, 200);
 
-    expect(position.quantity).toBe(20);
+    expect(position.getQuantity()).toBe(20);
 
-    expect(position.avgPrice).toBe(150);
+    expect(position.getAvgPrice()).toBe(150);
   });
 
   test("no permite vender más de lo que se tiene", () => {
@@ -47,7 +47,7 @@ describe("Position", () => {
 
     position.applySell(4);
 
-    expect(position.quantity).toBe(6);
+    expect(position.getQuantity()).toBe(6);
   });
 
   test("no permite vender cantidad menor o igual a 0", () => {
@@ -70,5 +70,20 @@ describe("Position", () => {
     expect(() => position.applyBuy(2, 0)).toThrow(
       "La cantidad y el precio de compra deben ser mayores a 0",
     );
+  });
+
+  test("debe usar setters correctamente", () => {
+    const asset1 = new Asset("BTC", "Bitcoin", "CRYPTO", 50000);
+    const position = new Position(asset1, 10, 45000);
+
+    const asset2 = new Asset("ETH", "Ethereum", "CRYPTO", 3000);
+    position.setAsset(asset2);
+    expect(position.getAsset()).toBe(asset2);
+
+    position.setQuantity(20);
+    expect(position.getQuantity()).toBe(20);
+
+    position.setAvgPrice(2500);
+    expect(position.getAvgPrice()).toBe(2500);
   });
 });

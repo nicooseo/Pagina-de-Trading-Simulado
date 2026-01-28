@@ -1,20 +1,44 @@
 export class Position {
   constructor(asset, quantity, avgPrice) {
-    this.asset = asset;
-    this.quantity = quantity;
-    this.avgPrice = avgPrice;
+    this._asset = asset;
+    this._quantity = quantity;
+    this._avgPrice = avgPrice;
+  }
+
+  getAsset() {
+    return this._asset;
+  }
+
+  setAsset(asset) {
+    this._asset = asset;
+  }
+
+  getQuantity() {
+    return this._quantity;
+  }
+
+  setQuantity(quantity) {
+    this._quantity = quantity;
+  }
+
+  getAvgPrice() {
+    return this._avgPrice;
+  }
+
+  setAvgPrice(avgPrice) {
+    this._avgPrice = avgPrice;
   }
 
   getPnL() {
     if (
-      !this.asset ||
-      this.quantity === undefined ||
-      this.avgPrice === undefined
+      !this.getAsset() ||
+      this.getQuantity() === undefined ||
+      this.getAvgPrice() === undefined
     ) {
       throw new Error("La posición no está correctamente inicializada");
     }
 
-    return (this.asset.price - this.avgPrice) * this.quantity;
+    return (this.getAsset().getPrice() - this.getAvgPrice()) * this.getQuantity();
   }
 
   applyBuy(quantity, price) {
@@ -24,13 +48,13 @@ export class Position {
       );
     }
 
-    const totalActual = this.quantity * this.avgPrice;
+    const totalActual = this.getQuantity() * this.getAvgPrice();
     const totalNueva = quantity * price;
-    const nuevaCantidad = this.quantity + quantity;
+    const nuevaCantidad = this.getQuantity() + quantity;
     const nuevoPromedio = (totalActual + totalNueva) / nuevaCantidad;
 
-    this.quantity = nuevaCantidad;
-    this.avgPrice = nuevoPromedio;
+    this.setQuantity(nuevaCantidad);
+    this.setAvgPrice(nuevoPromedio);
   }
 
   applySell(quantity) {
@@ -38,10 +62,10 @@ export class Position {
       throw new Error("La cantidad a vender debe ser mayor a 0");
     }
 
-    if (quantity > this.quantity) {
+    if (quantity > this.getQuantity()) {
       throw new Error("No se puede vender más cantidad de la que se tiene");
     }
 
-    this.quantity = this.quantity - quantity;
+    this.setQuantity(this.getQuantity() - quantity);
   }
 }

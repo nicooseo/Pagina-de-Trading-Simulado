@@ -2,27 +2,47 @@ import { Position } from "./position.js";
 
 export class Account {
   constructor(name, mode, initialBalance) {
-    this.name = name;
-    this.mode = mode;
-    this.balance = initialBalance;
-    this.positions = [];
-    this.trades = [];
+    this._name = name;
+    this._mode = mode;
+    this._balance = initialBalance;
+    this._positions = [];
+    this._trades = [];
+  }
+
+  getName() {
+    return this._name;
+  }
+
+  setName(name) {
+    this._name = name;
+  }
+
+  getMode() {
+    return this._mode;
+  }
+
+  setMode(mode) {
+    this._mode = mode;
   }
 
   getBalance() {
-    return this.balance;
+    return this._balance;
+  }
+
+  setBalance(balance) {
+    this._balance = balance;
   }
 
   getPositions() {
-    return this.positions;
+    return this._positions;
   }
 
   getTrades() {
-    return this.trades;
+    return this._trades;
   }
 
   findPositionBySymbol(symbol) {
-    return this.positions.find((p) => p.asset.symbol === symbol);
+    return this.getPositions().find((p) => p.getAsset().getSymbol() === symbol);
   }
 
   buy(asset, quantity) {
@@ -34,32 +54,32 @@ export class Account {
       throw new Error("La cantidad a comprar debe ser mayor a 0");
     }
 
-    const total = asset.price * quantity;
+    const total = asset.getPrice() * quantity;
 
-    if (total > this.balance) {
+    if (total > this.getBalance()) {
       throw new Error("Saldo insuficiente para realizar la compra simulada");
     }
 
-    this.balance = this.balance - total;
+    this.setBalance(this.getBalance() - total);
 
-    let position = this.findPositionBySymbol(asset.symbol);
+    let position = this.findPositionBySymbol(asset.getSymbol());
 
     if (!position) {
-      position = new Position(asset, quantity, asset.price);
-      this.positions.push(position);
+      position = new Position(asset, quantity, asset.getPrice());
+      this.getPositions().push(position);
     } else {
-      position.applyBuy(quantity, asset.price);
+      position.applyBuy(quantity, asset.getPrice());
     }
 
     const trade = {
-      assetSymbol: asset.symbol,
+      assetSymbol: asset.getSymbol(),
       type: "COMPRA",
       quantity: quantity,
-      price: asset.price,
+      price: asset.getPrice(),
       total: total,
       timestamp: new Date(),
     };
 
-    this.trades.push(trade);
+    this.getTrades().push(trade);
   }
 }

@@ -1,11 +1,11 @@
-﻿# 📘 Informe de Testing — Proyecto Simulador de Trading
+﻿# Informe de Testing — Proyecto Simulador de Trading
 
 Link al repositorio testeado:  
 https://github.com/IngSoft-FIS-2025-2/proyecto-seoane-seoane
 
 ---
 
-## ✅ 1. Configuración del Entorno de Pruebas
+## 1. Configuración del Entorno de Pruebas
 
 Las pruebas se realizaron en distintos dispositivos y navegadores para verificar que la aplicación funcione correctamente tanto en computadoras como en celulares.
 
@@ -41,7 +41,7 @@ Se usaron datos simples y coherentes con un simulador:
 
 ---
 
-## ✅ 2. Casos de Prueba (Caja Negra)
+## 2. Casos de Prueba (Caja Negra)
 
 A continuación se presentan los casos principales, incluyendo flujos correctos y errores esperados.
 
@@ -72,11 +72,11 @@ A continuación se presentan los casos principales, incluyendo flujos correctos 
 | CP-14 | P&L Positivo | BTC $60k→$65k | P&L = $5,000 | ✔ PASS |
 | CP-15 | Reiniciar simulador | Hacer ops → Reiniciar | Saldo vuelve a $10k | ✔ PASS |
 
-**Resumen:** 15 casos totales | **15 PASS** | **0 FAIL** | Cobertura completa ✅
+**Resumen:** 15 casos totales | **15 PASS** | **0 FAIL** | Cobertura completa
 
 ---
 
-## ✅ 3. Sesiones de Prueba Exploratoria Detalladas
+## 3. Sesiones de Prueba Exploratoria Detalladas
 
 ### Sesión 1 — Flujo Completo de Compra y Venta
 
@@ -89,29 +89,29 @@ A continuación se presentan los casos principales, incluyendo flujos correctos 
 **Saldo inicial:** $10,000 USD simulados
 
 #### Objetivos Específicos
-1. ✅ Validar que el usuario pueda comprar sin confusiones  
-2. ✅ Verificar que la cartera se actualiza inmediatamente  
-3. ✅ Confirmar que la venta funciona sin errores  
-4. ✅ Comprobar que el historial registra ambas operaciones  
+1. Validar que el usuario pueda comprar sin confusiones  
+2. Verificar que la cartera se actualiza inmediatamente  
+3. Confirmar que la venta funciona sin errores  
+4. Comprobar que el historial registra ambas operaciones  
 
 #### Procedimiento Detallado
 
 | Paso | Acción | Resultado | Observación |
 |------|--------|-----------|------------|
-| 1 | Acceder a "Simular operación" | Página carga en < 2s | ✅ Excelente velocidad |
-| 2 | Seleccionar activo BTC | Precio muestra: $60,000 | ✅ Datos correctos |
-| 3 | Ingresar cantidad 0.1 | Total calculado: $6,000 | ✅ Aritmética correcta |
-| 4 | Confirmar compra | Alerta de éxito aparece | ✅ Feedback visual claro |
-| 5 | Verificar saldo | Saldo = $4,000 (10,000 - 6,000) | ✅ Descuento correcto |
-| 6 | Ir a Cartera | Posición BTC muestra 0.1 | ✅ Posición registrada |
-| 7 | Ver P&L | P&L = $0 (compra al precio actual) | ✅ Cálculo correcto |
-| 8 | Cambiar precio de BTC a $61,000 (simulado) | P&L = $100 | ✅ Actualización en vivo |
-| 9 | Vender 0.05 BTC | Venta confirmada | ✅ Sin errores |
-| 10 | Verificar saldo final | Saldo = $7,050 | ✅ Matemáticas correctas |
+| 1 | Acceder a "Simular operación" | Página carga en < 2s | Excelente velocidad |
+| 2 | Seleccionar activo BTC | Precio muestra: $60,000 | Datos correctos |
+| 3 | Ingresar cantidad 0.1 | Total calculado: $6,000 | Aritmética correcta |
+| 4 | Confirmar compra | Alerta de éxito aparece | Feedback visual claro |
+| 5 | Verificar saldo | Saldo = $4,000 (10,000 - 6,000) | Descuento correcto |
+| 6 | Ir a Cartera | Posición BTC muestra 0.1 | Posición registrada |
+| 7 | Ver P&L | P&L = $0 (compra al precio actual) | Cálculo correcto |
+| 8 | Cambiar precio de BTC a $61,000 (simulado) | P&L = $100 | Actualización en vivo |
+| 9 | Vender 0.05 BTC | Venta confirmada | Sin errores |
+| 10 | Verificar saldo final | Saldo = $7,050 | Matemáticas correctas |
 
 #### Hallazgos Clave
 
-✅ **Fortalezas identificadas:**
+**Fortalezas identificadas:**
 - El flujo compra → venta es intuitivo y rápido  
 - Las alertas son claras y útiles  
 - El historial se actualiza en tiempo real  
@@ -136,27 +136,27 @@ A continuación se presentan los casos principales, incluyendo flujos correctos 
 **Saldo inicial:** $10,000 USD simulados
 
 #### Objetivos Específicos
-1. ✅ Validar que saldo insuficiente es detectado  
-2. ✅ Verificar que no se puede vender sin posición  
-3. ✅ Confirmar que valores inválidos son rechazados  
-4. ✅ Comprobar estabilidad del sistema bajo intentos de error  
+1. Validar que saldo insuficiente es detectado  
+2. Verificar que no se puede vender sin posición  
+3. Confirmar que valores inválidos son rechazados  
+4. Comprobar estabilidad del sistema bajo intentos de error  
 
 #### Casos de Error Testeados
 
 | Caso | Intento | Esperado | Resultado | Estado |
 |------|---------|----------|-----------|--------|
-| 1 | Comprar 10 BTC sin saldo | Error "Saldo insuficiente" | ✅ Alerta mostrada | ✅ PASS |
-| 2 | Ingresar cantidad = 0 | Error "Cantidad debe ser > 0" | ✅ Rechazado | ✅ PASS |
-| 3 | Ingresar cantidad = -5 | Error de validación | ✅ Rechazado | ✅ PASS |
-| 4 | Ingresar cantidad = "abc" | Error de validación | ✅ Rechazado | ✅ PASS |
-| 5 | Vender 1 BTC sin posición | Error "No tienes esa cantidad" | ✅ Alerta mostrada | ✅ PASS |
-| 6 | Vender más de lo que tienes | Error específico | ✅ Detallado | ✅ PASS |
-| 7 | Depósito negativo | Error "Monto inválido" | ✅ Rechazado | ✅ PASS |
-| 8 | Retiro > saldo | Error "Saldo insuficiente" | ✅ Alerta mostrada | ✅ PASS |
+| 1 | Comprar 10 BTC sin saldo | Error "Saldo insuficiente" | Alerta mostrada | PASS |
+| 2 | Ingresar cantidad = 0 | Error "Cantidad debe ser > 0" | Rechazado | PASS |
+| 3 | Ingresar cantidad = -5 | Error de validación | Rechazado | PASS |
+| 4 | Ingresar cantidad = "abc" | Error de validación | Rechazado | PASS |
+| 5 | Vender 1 BTC sin posición | Error "No tienes esa cantidad" | Alerta mostrada | PASS |
+| 6 | Vender más de lo que tienes | Error específico | Detallado | PASS |
+| 7 | Depósito negativo | Error "Monto inválido" | Rechazado | PASS |
+| 8 | Retiro > saldo | Error "Saldo insuficiente" | Alerta mostrada | PASS |
 
 #### Hallazgos Clave
 
-✅ **Fortalezas identificadas:**
+**Fortalezas identificadas:**  
 - Todas las validaciones funcionan correctamente  
 - Los mensajes de error son específicos y útiles  
 - El sistema NO permite estados inválidos  
@@ -184,12 +184,12 @@ A continuación se presentan los casos principales, incluyendo flujos correctos 
 
 | Elemento | Pantalla Ancha | Móvil | Estado |
 |----------|---|---|---|
-| Navbar | Bien | Bien | ✅ PASS |
+| Navbar | Bien | Bien | PASS |
 | Tabs | Horizontal | Dropdown | Funciona pero apretado |
-| Campo Cantidad | Legible | Legible | ✅ PASS |
-| Botón Comprar | Fácil | Fácil | ✅ PASS |
-| Cartera | 2 columnas | 1 columna | ✅ PASS |
-| Historial | Tabla | Cards | ✅ PASS |
+| Campo Cantidad | Legible | Legible | PASS |
+| Botón Comprar | Fácil | Fácil | PASS |
+| Cartera | 2 columnas | 1 columna | PASS |
+| Historial | Tabla | Cards | PASS |
 | Alertas | Arriba derecha | Arriba | Se ve bien |
 
 **Conclusión:** MOBILE-FRIENDLY CONFIRMADO.
@@ -209,24 +209,24 @@ A continuación se presentan los casos principales, incluyendo flujos correctos 
 
 | Navegador | Versión | SO | Resultado |
 |-----------|---------|----|-----------|
-| Chrome | 131 | Windows 11 | ✅ Excelente |
-| Edge | 131 | Windows 10 | ✅ Excelente |
-| Firefox | 133 | Windows 11 | ✅ Bueno |
-| Chrome Mobile | 131 | Android 14 | ✅ Excelente |
+| Chrome | 131 | Windows 11 | Excelente |
+| Edge | 131 | Windows 10 | Excelente |
+| Firefox | 133 | Windows 11 | Bueno |
+| Chrome Mobile | 131 | Android 14 | Excelente |
 
 #### Funcionalidades Verificadas en Cada Navegador
 
-- ✅ Compra de activos  
-- ✅ Venta de activos  
-- ✅ Visualización de cartera  
-- ✅ Historial y filtrado  
-- ✅ Exportación CSV  
-- ✅ localStorage (persistencia)  
-- ✅ Alertas y notificaciones  
+- Compra de activos  
+- Venta de activos  
+- Visualización de cartera  
+- Historial y filtrado  
+- Exportación CSV  
+- localStorage (persistencia)  
+- Alertas y notificaciones  
 
 #### Hallazgos Clave
 
-✅ **Conclusión:**
+**Conclusión:**
 - La aplicación es compatible con todos los navegadores modernos  
 - No hay diferencias funcionales entre navegadores  
 - localStorage funciona en todos sin excepciones  
@@ -236,7 +236,7 @@ A continuación se presentan los casos principales, incluyendo flujos correctos 
 
 ---
 
-## ✅ 4. Reporte de Issues en GitHub
+## 4. Reporte de Issues en GitHub
 
 Se reportaron **8 issues en el repositorio de GitHub** clasificados por tipo y severidad.
 
@@ -269,7 +269,7 @@ Cada issue incluye:
 
 ---
 
-## ✅ 5. Descripción del Trabajo Individual
+## 5. Descripción del Trabajo Individual
 
 ### Funcionalidad
 El sistema cumple con el objetivo principal del proyecto: simular operaciones de trading de forma consistente y comprensible para el usuario. Se validaron los flujos críticos de compra, venta, visualización de cartera, historial de operaciones, exportación a CSV y cálculo de P&L, verificando que cada acción impacte correctamente en el saldo, las posiciones y el registro histórico.
@@ -291,7 +291,7 @@ Dentro del alcance definido para el proyecto, el sistema demuestra estabilidad, 
 
 ---
 
-## ✅ 6. Reflexión del Proyecto
+## 6. Reflexión del Proyecto
 
 Este proyecto fue iniciado como un trabajo grupal, pero debido al abandono del equipo inicial, debió continuarse y completarse de forma individual. Esta situación implicó asumir la responsabilidad total del análisis, desarrollo, testing y documentación, así como una replanificación del alcance para cumplir con los objetivos académicos dentro del tiempo disponible.
 
@@ -353,12 +353,12 @@ El resultado final es un MVP académico funcional, estable y defendible, con una
 
 | Fecha | Hito | Estado |
 |-------|------|--------|
-| 2025-10-10 | Investigación y Requisitos completados | ✅ |
-| 2025-10-15 | Lógica de dominio implementada y testeada | ✅ |
-| 2025-10-20 | Interfaz HTML/CSS base lista | ✅ |
-| 2025-10-28 | Funcionalidades completas integradas | ✅ |
-| 2025-11-05 | Testing manual y reporte de issues | ✅ |
-| 2025-11-10 | Documentación y ajustes finales | ✅ |
+| 2025-10-10 | Investigación y Requisitos completados | Completado |
+| 2025-10-15 | Lógica de dominio implementada y testeada | Completado |
+| 2025-10-20 | Interfaz HTML/CSS base lista | Completado |
+| 2025-10-28 | Funcionalidades completas integradas | Completado |
+| 2025-11-05 | Testing manual y reporte de issues | Completado |
+| 2025-11-10 | Documentación y ajustes finales | Completado |
 
 ### Desafíos Enfrentados
 
@@ -407,10 +407,10 @@ El resultado final es un MVP académico funcional, estable y defendible, con una
 
 | Tipo de Testing | Cantidad | Cobertura | Estado |
 |---|---|---|---|
-| Tests Unitarios (Jest) | 24 tests | 100% funciones críticas | ✅ PASS |
-| Casos de Prueba (Caja Negra) | 15 casos | Funcionalidades principales | ✅ PASS |
-| Sesiones Exploratorias | 4 sesiones | Flujos reales + errores + móvil + navegadores | ✅ PASS |
-| **Total Combinado** | **43 pruebas** | **≈95% del sistema** | **✅ EXCELENTE** |
+| Tests Unitarios (Jest) | 24 tests | 100% funciones críticas | PASS |
+| Casos de Prueba (Caja Negra) | 15 casos | Funcionalidades principales | PASS |
+| Sesiones Exploratorias | 4 sesiones | Flujos reales + errores + móvil + navegadores | PASS |
+| **Total Combinado** | **43 pruebas** | **≥95% del sistema** | **EXCELENTE** |
 
 **Análisis:**
 - Cobertura de código: ~95% (domain layer + interfaces principales)
@@ -429,32 +429,27 @@ El resultado final es un MVP académico funcional, estable y defendible, con una
 | **Rendimiento** | 8/10 | Respuesta rápida; localStorage puede optimizarse con IndexedDB |
 | **Compatibilidad** | 9/10 | Funciona en todos los navegadores modernos y dispositivos |
 | **Documentación** | 9/10 | Exhaustiva; código podría llevar más comentarios |
-| **ÍNDICE FINAL** | **8.7/10** | **CALIDAD ALTA** ✅ |
+| **ÍNDICE FINAL** | **8.7/10** | **CALIDAD ALTA** |
 
 #### Fortalezas del Testing Realizado
 
-1. ✅ **Metodología rigurosa:** Combinación de unitario, caja negra y exploratorio
-2. ✅ **Diversidad de dispositivos:** 4 dispositivos diferentes (Windows, Android, iOS)
-3. ✅ **Manejo de errores:** Se probaron 8 casos de error esperados — todos detectados
-4. ✅ **Sesiones estructuradas:** Cada sesión tenía misión clara y duración documentada
-5. ✅ **Issues reportados:** 8 issues bien clasificados para mejoras futuras
-6. ✅ **Persistencia validada:** localStorage funciona en todos los navegadores
-7. ✅ **Cálculos verificados:** P&L, precios promedios, saldos — todos correctos
+1. **Metodología rigurosa:** Combinación de unitario, caja negra y exploratorio
+2. **Diversidad de dispositivos:** 4 dispositivos diferentes (Windows, Android, iOS)
+3. **Manejo de errores:** Se probaron 8 casos de error esperados — todos detectados
+4. **Sesiones estructuradas:** Cada sesión tenía misión clara y duración documentada
+5. **Issues reportados:** 8 issues bien clasificados para mejoras futuras
+6. **Persistencia validada:** localStorage funciona en todos los navegadores
+7. **Cálculos verificados:** P&L, precios promedios, saldos — todos correctos
 
 #### Áreas de Mejora Identificadas
 
-1. ⚠️ **Validación HTML5 nativa:** Actualmente solo JavaScript, podrían agregarse atributos como required o pattern.
-2. ⚠️ **Mensajes de error:** Podrían ser más descriptivos (ej: mostrar cantidad rechazada)
-3. ⚠️ **Indicadores visuales:** Falta retroalimentación visual durante carga de CSV
-4. ⚠️ **Documentación en código:** Las funciones de dominio podrían tener JSDoc
-5. ⚠️ **Testing E2E:** No se realizaron pruebas end-to-end automatizadas (Cypress/Selenium)
+1. **Validación HTML5 nativa:** Actualmente solo JavaScript, podrían agregarse atributos como required o pattern.
+2. **Mensajes de error:** Podrían ser más descriptivos (ej: mostrar cantidad rechazada)
+3. **Indicadores visuales:** Falta retroalimentación visual durante carga de CSV
+4. **Documentación en código:** Las funciones de dominio podrían tener JSDoc
+5. **Testing E2E:** No se realizaron pruebas end-to-end automatizadas (Cypress/Selenium)
 
-#### Conclusión Crítica
 
-**El proyecto tiene calidad suficiente (8.7/10) para el contexto académico.** La cobertura es amplia (95%) y metodológica. Los issues encontrados son mejoras futuras, no defectos críticos. El sistema es **estable, funcional y bien documentado**. Para un proyecto académico, supera las expectativas.
-
----
-
-## ✅ 8. Evidencias
+## 8. Evidencias
 
 ![Cobertura Jest](evidencia/evidenciajest-coverage.png)

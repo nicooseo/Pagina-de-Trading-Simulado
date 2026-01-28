@@ -1,5 +1,5 @@
-import { Account } from "../domain/account.js";
 import { Asset } from "../domain/asset.js";
+import { PersistenceManager } from "../domain/persistencemanager.js";
 
 let assetNameEl = document.getElementById("asset-name");
 let assetDetailEl = document.getElementById("asset-detail");
@@ -30,19 +30,9 @@ let cryptoAssets = [
 
 let compareList = [];
 
-let rawSelected = localStorage.getItem("selectedInstrument");
-let selected = null;
-if (rawSelected) {
-  try {
-    selected = JSON.parse(rawSelected);
-  } catch {
-    selected = null;
-  }
-}
-
-let DEFAULT_BALANCE = 10000;
-let ACCOUNT_STORAGE_KEY = "simAccount";
+let persistenceManager = new PersistenceManager();
 let account = null;
+let selected = null;
 
 function formatCurrency(v) {
   return "$ " + Number(v).toFixed(2);
@@ -70,34 +60,8 @@ function appendAlert(message, type) {
 
 function saveAccountToStorage() {
   try {
-    let plain = {
-      name: account.name,
-      mode: account.mode,
-      balance: account.balance,
-      positions: account.getPositions().map(function (p) {
-        return {
-          asset: {
-            symbol: p.asset.symbol,
-            name: p.asset.name,
-            type: p.asset.type,
-            price: p.asset.price,
-          },
-          quantity: p.quantity,
-          avgPrice: p.avgPrice,
-        };
-      }),
-      trades: account.getTrades().map(function (t) {
-        return {
-          assetSymbol: t.assetSymbol,
-          type: t.type,
-          quantity: t.quantity,
-          price: t.price,
-          total: t.total,
-          timestamp: t.timestamp,
-        };
-      }),
-    };
-    localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(plain));
+    persistenceManager.setAccount(account);
+    persistenceManager.save();
   } catch (e) {
     console.error("Error guardando cuenta en storage", e);
   }
@@ -105,65 +69,12 @@ function saveAccountToStorage() {
 
 // eslint-disable-next-line max-statements
 function loadAccountFromStorage() {
-  let raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
-  if (!raw) {
-    let iniRaw = localStorage.getItem("initialSimBalance");
-    let ini = parseFloat(iniRaw);
-    if (isNaN(ini) || ini <= 0) {
-      ini = DEFAULT_BALANCE;
-    }
-    account = new Account("Cuenta", "SIMULADO", ini);
-    saveAccountToStorage();
-    return;
-  }
   try {
-    let obj = JSON.parse(raw);
-    let bal = typeof obj.balance === "number" ? obj.balance : DEFAULT_BALANCE;
-    account = new Account(obj.name || "Cuenta", obj.mode || "SIMULADO", bal);
-
-    if (Array.isArray(obj.positions)) {
-      obj.positions.forEach(function (p) {
-        let a = new Asset(
-          p.asset.symbol,
-          p.asset.name,
-          p.asset.type,
-          p.asset.price,
-        );
-        let pos = {
-          asset: a,
-          quantity: p.quantity,
-          avgPrice: p.avgPrice,
-          getPnL: function () {
-            return (this.asset.price - this.avgPrice) * this.quantity;
-          },
-          applyBuy: function (q, price) {
-            let totalAct = this.quantity * this.avgPrice;
-            let totalNew = q * price;
-            let newQty = this.quantity + q;
-            this.avgPrice = (totalAct + totalNew) / newQty;
-            this.quantity = newQty;
-          },
-          applySell: function (q) {
-            this.quantity = this.quantity - q;
-          },
-        };
-        account.getPositions().push(pos);
-      });
-    }
-    if (Array.isArray(obj.trades)) {
-      obj.trades.forEach(function (t) {
-        account.getTrades().push(t);
-      });
-    }
+    persistenceManager.load();
+    account = persistenceManager.getAccount();
+    selected = persistenceManager.getConfig("selectedInstrument");
   } catch (e) {
-    console.error("Error leyendo cuenta de storage, creando nueva", e);
-    let ini2Raw = localStorage.getItem("initialSimBalance");
-    let ini2 = parseFloat(ini2Raw);
-    if (isNaN(ini2) || ini2 <= 0) {
-      ini2 = DEFAULT_BALANCE;
-    }
-    account = new Account("Cuenta", "SIMULADO", ini2);
-    saveAccountToStorage();
+    console.error("Error cargando datos", e);
   }
 }
 
@@ -354,7 +265,8 @@ function buyAsset(sym) {
     name: found.name,
     price: found.price,
   };
-  localStorage.setItem("orderRequest", JSON.stringify(req));
+  persistenceManager.addOrder(req);
+  persistenceManager.save();
   window.location.href = "./order.html";
 }
 
@@ -376,7 +288,8 @@ function sellAsset(sym) {
     name: found.name,
     price: found.price,
   };
-  localStorage.setItem("orderRequest", JSON.stringify(req));
+  persistenceManager.addOrder(req);
+  persistenceManager.save();
   window.location.href = "./order.html";
 }
 
@@ -395,7 +308,7 @@ function renderPositions() {
   }
 
   pos.forEach(function (p) {
-    let value = p.asset.price * p.quantity;
+    let value = p.getAsset().getPrice() * p.getQuantity();
     total += value;
     let li = document.createElement("li");
     li.className =
@@ -403,14 +316,14 @@ function renderPositions() {
     li.innerHTML =
       "<div>" +
       '<div class="fw-semibold">' +
-      p.asset.symbol +
+      p.getAsset().getSymbol() +
       " — " +
-      p.asset.name +
+      p.getAsset().getName() +
       "</div>" +
       '<div class="small-muted">Cantidad: ' +
-      p.quantity +
+      p.getQuantity() +
       " · Costo promedio: $ " +
-      p.avgPrice.toFixed(2) +
+      p.getAvgPrice().toFixed(2) +
       "</div>" +
       "</div>" +
       '<div class="text-end">' +
@@ -486,7 +399,7 @@ function renderBalance() {
   if (portfolioValueCardEl) {
     let total = 0;
     account.getPositions().forEach(function (p) {
-      total += p.asset.price * p.quantity;
+      total += p.getAsset().getPrice() * p.getQuantity();
     });
     portfolioValueCardEl.innerText = formatCurrency(total);
   }
@@ -512,7 +425,7 @@ function depositFunds() {
     appendAlert("Ingrese un monto válido para depositar.", "danger");
     return;
   }
-  account.balance = account.balance + v;
+  account.setBalance(account.getBalance() + v);
   let trade = {
     assetSymbol: "-",
     type: "DEPOSITO",
@@ -541,7 +454,7 @@ function withdrawFunds() {
     appendAlert("Saldo insuficiente para realizar el retiro.", "danger");
     return;
   }
-  account.balance = account.balance - v;
+  account.setBalance(account.getBalance() - v);
   let trade = {
     assetSymbol: "-",
     type: "RETIRO",

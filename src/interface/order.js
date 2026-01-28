@@ -1,5 +1,5 @@
-import { Account } from "../domain/account.js";
 import { Asset } from "../domain/asset.js";
+import { PersistenceManager } from "../domain/persistencemanager.js";
 
 let assetSymbolEl = document.getElementById("asset-symbol");
 let assetNameEl = document.getElementById("asset-name");
@@ -16,10 +16,7 @@ let alerts = document.getElementById("alerts");
 let topBalanceEl = document.getElementById("top-balance-order");
 let pageTitleEl = document.getElementById("page-title");
 
-let ORDER_KEY = "orderRequest";
-let ACCOUNT_STORAGE_KEY = "simAccount";
-let DEFAULT_BALANCE = 10000;
-
+let persistenceManager = new PersistenceManager();
 let order = null;
 let account = null;
 
@@ -37,107 +34,6 @@ function appendAlert(message, type) {
 
 function formatCurrency(v) {
   return "$ " + Number(v).toFixed(2);
-}
-
-function loadOrder() {
-  let raw = localStorage.getItem(ORDER_KEY);
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
-
-function saveAccountToStorage() {
-  try {
-    let plain = {
-      name: account.name,
-      mode: account.mode,
-      balance: account.balance,
-      positions: account.getPositions().map(function (p) {
-        return {
-          asset: {
-            symbol: p.asset.symbol,
-            name: p.asset.name,
-            type: p.asset.type,
-            price: p.asset.price,
-          },
-          quantity: p.quantity,
-          avgPrice: p.avgPrice,
-        };
-      }),
-      trades: account.getTrades().map(function (t) {
-        return t;
-      }),
-    };
-    localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(plain));
-  } catch (e) {
-    console.error("save account", e);
-  }
-}
-
-// eslint-disable-next-line max-statements
-function loadAccountFromStorage() {
-  let raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
-  if (!raw) {
-    let iniRaw = localStorage.getItem("initialSimBalance");
-    let ini = parseFloat(iniRaw);
-    if (isNaN(ini) || ini <= 0) {
-      ini = DEFAULT_BALANCE;
-    }
-    account = new Account("Cuenta", "SIMULADO", ini);
-    saveAccountToStorage();
-    return;
-  }
-  try {
-    let obj = JSON.parse(raw);
-    let bal = typeof obj.balance === "number" ? obj.balance : DEFAULT_BALANCE;
-    account = new Account(obj.name || "Cuenta", obj.mode || "SIMULADO", bal);
-    if (Array.isArray(obj.positions)) {
-      obj.positions.forEach(function (p) {
-        let a = new Asset(
-          p.asset.symbol,
-          p.asset.name,
-          p.asset.type,
-          p.asset.price,
-        );
-        let pos = {
-          asset: a,
-          quantity: p.quantity,
-          avgPrice: p.avgPrice,
-          getPnL: function () {
-            return (this.asset.price - this.avgPrice) * this.quantity;
-          },
-          applyBuy: function (q, price) {
-            let totalAct = this.quantity * this.avgPrice;
-            let totalNew = q * price;
-            let newQty = this.quantity + q;
-            this.avgPrice = (totalAct + totalNew) / newQty;
-            this.quantity = newQty;
-          },
-          applySell: function (q) {
-            this.quantity = this.quantity - q;
-          },
-        };
-        account.getPositions().push(pos);
-      });
-    }
-    if (Array.isArray(obj.trades)) {
-      obj.trades.forEach(function (t) {
-        account.getTrades().push(t);
-      });
-    }
-  } catch (e) {
-    console.error("load account", e);
-    let ini2Raw = localStorage.getItem("initialSimBalance");
-    let ini2 = parseFloat(ini2Raw);
-    if (isNaN(ini2) || ini2 <= 0) {
-      ini2 = DEFAULT_BALANCE;
-    }
-    account = new Account("Cuenta", "SIMULADO", ini2);
-    saveAccountToStorage();
-  }
 }
 
 function updateTotals() {
@@ -164,13 +60,14 @@ function updateTotals() {
 
 // eslint-disable-next-line max-statements
 function init() {
-  order = loadOrder();
+  persistenceManager.load();
+  order = persistenceManager.getCurrentOrder();
+  account = persistenceManager.getAccount();
+
   if (!order) {
     window.location.href = "./trade.html";
     return;
   }
-
-  loadAccountFromStorage();
 
   assetSymbolEl.innerText = order.symbol;
   assetNameEl.innerText = order.name;
@@ -225,13 +122,13 @@ function onConfirm() {
         appendAlert("No existe posición para vender", "danger");
         return;
       }
-      if (q > pos.quantity) {
+      if (q > pos.getQuantity()) {
         appendAlert("No podés vender más de lo que tenés", "danger");
         return;
       }
       pos.applySell(q);
       let total = q * order.price;
-      account.balance = account.balance + total;
+      account.setBalance(account.getBalance() + total);
       let trade = {
         assetSymbol: order.symbol,
         type: "VENTA",
@@ -251,8 +148,9 @@ function onConfirm() {
         "success",
       );
     }
-    saveAccountToStorage();
-    localStorage.removeItem(ORDER_KEY);
+    persistenceManager.setAccount(account);
+    persistenceManager.clearCurrentOrder();
+    persistenceManager.save();
     setTimeout(function () {
       window.location.href = "./trade.html";
     }, 800);

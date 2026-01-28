@@ -18,9 +18,9 @@ describe("Account", () => {
     expect(positions.length).toBe(1);
 
     const position = positions[0];
-    expect(position.asset.symbol).toBe("UYBOND");
-    expect(position.quantity).toBe(10);
-    expect(position.avgPrice).toBe(1000);
+    expect(position.getAsset().getSymbol()).toBe("UYBOND");
+    expect(position.getQuantity()).toBe(10);
+    expect(position.getAvgPrice()).toBe(1000);
 
     const trades = account.getTrades();
     expect(trades.length).toBe(1);
@@ -77,14 +77,14 @@ describe("Account", () => {
     account.buy(asset, 10); // crea nueva posición
 
     // cambia el precio del activo y compra nuevamente para acumular
-    asset.price = 150;
+    asset.setPrice(150);
     account.buy(asset, 5);
 
     const positions = account.getPositions();
     expect(positions.length).toBe(1);
     const position = positions[0];
-    expect(position.quantity).toBe(15);
-    expect(position.avgPrice).toBeCloseTo((100 * 10 + 150 * 5) / 15, 5);
+    expect(position.getQuantity()).toBe(15);
+    expect(position.getAvgPrice()).toBeCloseTo((100 * 10 + 150 * 5) / 15, 5);
 
     const trades = account.getTrades();
     expect(trades.length).toBe(2);
@@ -92,5 +92,34 @@ describe("Account", () => {
     expect(lastTrade.type).toBe("COMPRA");
     expect(lastTrade.quantity).toBe(5);
     expect(lastTrade.price).toBe(150);
+  });
+
+  test("debe usar getters y setters correctamente", () => {
+    const account = new Account("Mi Cuenta", "SIMULADO", 5000);
+    
+    expect(account.getName()).toBe("Mi Cuenta");
+    account.setName("Nueva Cuenta");
+    expect(account.getName()).toBe("Nueva Cuenta");
+
+    expect(account.getMode()).toBe("SIMULADO");
+    account.setMode("REAL");
+    expect(account.getMode()).toBe("REAL");
+
+    expect(account.getBalance()).toBe(5000);
+    account.setBalance(10000);
+    expect(account.getBalance()).toBe(10000);
+  });
+
+  test("debe retornar las posiciones y trades correctamente", () => {
+    const account = new Account("Test", "SIMULADO", 100000);
+    
+    expect(account.getPositions()).toEqual([]);
+    expect(account.getTrades()).toEqual([]);
+
+    const asset = new Asset("BTC", "Bitcoin", "CRYPTO", 50000);
+    account.buy(asset, 1);
+
+    expect(account.getPositions().length).toBe(1);
+    expect(account.getTrades().length).toBe(1);
   });
 });

@@ -11,10 +11,16 @@
 
 Para la realización de esta segunda instancia se utilizó una estrategia de versionado simple, adecuada al tamaño y contexto académico del proyecto.
 
-- **Rama `main`:** contiene la versión estable correspondiente a la primera instancia del proyecto.
-- **Rama de trabajo:** los cambios de esta segunda instancia se desarrollaron de forma incremental y luego se integraron a `main` una vez validados.
+- **Rama `main`:** contiene la versión estable del proyecto. Se integró el contenido final de la segunda instancia mediante un merge desde la rama `develop`.
+- **Rama `develop`:** se creó para consolidar todos los cambios de la segunda instancia (rediseño de interfaz, validaciones, pruebas) antes de integrarlos a `main`.
 
-Los commits se realizaron siguiendo una convención clara (`feat`, `style`, `docs`) con mensajes descriptivos, lo que facilitó el seguimiento de los cambios realizados sobre la interfaz.
+**Flujo de trabajo implementado:**
+1. Se creó la rama `develop` desde `main`
+2. Se agregaron y commitearon todos los cambios del proyecto (23 archivos modificados/agregados, incluyendo documentación, código fuente y tests)
+3. Se realizó el merge de `develop` a `main` 
+4. Se pushearon ambas ramas al repositorio remoto en GitHub
+
+Los commits se realizaron siguiendo una convención clara con mensajes descriptivos, lo que facilitó el seguimiento de los cambios realizados sobre la interfaz y las funcionalidades.
 
 ---
 
@@ -22,29 +28,45 @@ Los commits se realizaron siguiendo una convención clara (`feat`, `style`, `doc
 
 La segunda instancia se centró en un caso de uso relacionado con la mejora de la interfaz de usuario, manteniendo inalterada la lógica de negocio.
 
+**Nota importante:** Gran parte de la interfaz y funcionalidades se desarrollaron desde cero para esta instancia. Esto incluye el rediseño completo del HTML/CSS con sistema de navegación por tabs, la reestructuración del código JavaScript modular, y la implementación de nuevas validaciones y controles. Si bien se reutilizó la lógica de dominio de la primera instancia, la capa de presentación y la interacción usuario-sistema fueron completamente reconstruidas.
+
 ### 1. Requerimiento
 
 **ID:** RF-02  
-**Título:** Rediseño de interfaz con navegación por sidebar y cartera  
+**Título:** Navegación entre secciones del simulador  
 
 **Descripción:**  
-El sistema debe proporcionar una interfaz de usuario más clara y accesible mediante un sidebar de navegación con tabs y una cartera que consolide la información principal de la cuenta del usuario.
+El sistema debe permitir al usuario navegar de forma clara e intuitiva entre las diferentes secciones funcionales del simulador (trading, órdenes, historial), facilitando el acceso rápido a cada funcionalidad sin perder el contexto de uso.
 
 **Actor:** Usuario del simulador  
 **Prioridad:** Alta  
 
 **Justificación de prioridad:**  
-La prioridad es alta ya que mejora directamente la experiencia de uso del sistema sin afectar la lógica de negocio implementada en la primera instancia. Además, responde a problemas de usabilidad detectados en la interfaz original.
+La prioridad es alta porque una navegación eficiente es fundamental para la experiencia de usuario, permitiendo realizar operaciones de forma fluida y acceder a la información necesaria en el momento adecuado.
 
 ### 2. Requerimiento
 
 **ID:** RF-03  
+**Título:** Visualización consolidada de la cartera del usuario  
+
+**Descripción:**  
+El sistema debe mostrar al usuario de manera consolidada la información principal de su cuenta, incluyendo saldo disponible, valor total del portafolio y resumen de posiciones actuales, para que pueda tomar decisiones informadas sobre sus operaciones.
+
+**Actor:** Sistema  
+**Prioridad:** Alta  
+
+**Justificación de prioridad:**  
+Es crítico que el usuario tenga visibilidad constante del estado de su cartera para evaluar el impacto de sus decisiones de inversión y gestionar su riesgo adecuadamente.
+
+### 3. Requerimiento
+
+**ID:** RF-04  
 **Título:** Validación de operaciones de compra  
 
 **Descripción:**  
 El sistema debe validar que todas las operaciones de compra cumplan con restricciones de saldo disponible y cantidades válidas antes de procesar la transacción.
 
-**Actor:** Usuario del simulador  
+**Actor:** Sistema  
 **Prioridad:** Alta  
 
 **Justificación de prioridad:**  
@@ -52,57 +74,63 @@ La validación es crítica para mantener la integridad del modelo financiero del
 
 ---
 
-**ID:** RF-04  
+### 4. Requerimiento
+
+**ID:** RF-05  
 **Título:** Validación de operaciones de venta  
 
 **Descripción:**  
 El sistema debe validar que el usuario posee la cantidad de activo que desea vender antes de permitir la transacción.
 
-**Actor:** Usuario del simulador  
+**Actor:** Sistema  
 **Prioridad:** Alta  
 
 **Justificación de prioridad:**  
 Garantiza que no se puede vender activos que no se poseen, manteniendo la consistencia del portafolio.
 
 ---
-### 3. Requerimiento
-**ID:** RF-05  
+
+### 5. Requerimiento
+
+**ID:** RF-06  
 **Título:** Visualización de estado de cartera en tiempo real  
 
 **Descripción:**  
 El sistema debe mostrar la cartera actual con valores actualizados, incluyendo cantidad poseída, precio unitario y valor total de cada activo.
 
-**Actor:** Usuario del simulador  
+**Actor:** Sistema  
 **Prioridad:** Media  
 
 **Justificación de prioridad:**  
 Permite al usuario monitorear su portafolio en tiempo real, facilitando decisiones de inversión informadas.
 
 ---
-### 4. Requerimiento
 
-**ID:** RF-06  
+### 6. Requerimiento
+
+**ID:** RF-07  
 **Título:** Visualización de historial de operaciones  
 
 **Descripción:**  
 El sistema debe mantener y mostrar un registro completo de todas las operaciones realizadas (compras y ventas) con detalles de tipo, activo, cantidad, precio y fecha.
 
-**Actor:** Usuario del simulador  
+**Actor:** Sistema  
 **Prioridad:** Media  
 
 **Justificación de prioridad:**  
 El historial permite auditoría de decisiones de inversión y análisis posterior de estrategias implementadas.
 
 ---
-### 5. Requerimiento
 
-**ID:** RF-07  
+### 7. Requerimiento
+
+**ID:** RF-08  
 **Título:** Cálculo de ganancias y pérdidas  
 
 **Descripción:**  
 El sistema debe calcular y mostrar el cambio de valor de cada activo en la cartera, indicando ganancias (en verde) y pérdidas (en rojo) con cambio porcentual.
 
-**Actor:** Usuario del simulador  
+**Actor:** Sistema  
 **Prioridad:** Media  
 
 **Justificación de prioridad:**  
@@ -112,8 +140,10 @@ Proporciona feedback visual inmediato sobre el desempeño de cada inversión, me
 
 #### Historia de usuario 1
 
+**Requerimientos relacionados:** RF-02, RF-03
+
 > Como **usuario del simulador**,  
-> quiero **navegar el sistema mediante un sidebar con secciones claras y ver la cartera con el estado de mi cuenta**,  
+> quiero **navegar entre las diferentes secciones del sistema y visualizar el estado de mi cartera**,  
 > para **entender rápidamente mi situación y operar de forma más cómoda**.
 
 **Criterios de aceptación:**
@@ -125,9 +155,11 @@ Proporciona feedback visual inmediato sobre el desempeño de cada inversión, me
 
 #### Historia de usuario 2
 
-> Como **usuario operador**,  
-> quiero **comprar activos criptográficos en cantidad específica**,  
-> para **construir mi portafolio de inversión**.
+**Requerimiento relacionado:** RF-04
+
+> Como **sistema**,  
+> quiero **validar que las operaciones de compra cumplan con las restricciones de saldo y cantidades**,  
+> para **mantener la integridad del modelo financiero y evitar operaciones inconsistentes**.
 
 **Criterios de aceptación:**
 - El usuario puede ingresar la cantidad de activo a comprar.
@@ -138,9 +170,11 @@ Proporciona feedback visual inmediato sobre el desempeño de cada inversión, me
 
 #### Historia de usuario 3
 
-> Como **usuario operador**,  
-> quiero **vender activos de mi cartera**,  
-> para **obtener liquidez y realizar nuevas operaciones**.
+**Requerimiento relacionado:** RF-05
+
+> Como **sistema**,  
+> quiero **validar que el usuario posee la cantidad de activo que desea vender**,  
+> para **garantizar la consistencia del portafolio y evitar ventas de activos no poseídos**.
 
 **Criterios de aceptación:**
 - El usuario accede a la lista de activos en cartera.
@@ -151,9 +185,11 @@ Proporciona feedback visual inmediato sobre el desempeño de cada inversión, me
 
 #### Historia de usuario 4
 
-> Como **usuario inversor**,  
-> quiero **visualizar todos mis activos y su valor actual**,  
-> para **conocer la composición y rentabilidad de mi portafolio**.
+**Requerimiento relacionado:** RF-06
+
+> Como **sistema**,  
+> quiero **mostrar la cartera actual con valores actualizados de todos los activos**,  
+> para **permitir al usuario monitorear su portafolio en tiempo real y facilitar decisiones de inversión informadas**.
 
 **Criterios de aceptación:**
 - La cartera muestra todos los activos poseídos.
@@ -164,9 +200,11 @@ Proporciona feedback visual inmediato sobre el desempeño de cada inversión, me
 
 #### Historia de usuario 5
 
-> Como **usuario de la plataforma**,  
-> quiero **consultar el historial de todas mis operaciones**,  
-> para **auditar mis decisiones de inversión y hacer seguimiento**.
+**Requerimiento relacionado:** RF-07
+
+> Como **sistema**,  
+> quiero **mantener y mostrar un registro completo de todas las operaciones realizadas**,  
+> para **permitir al usuario auditar sus decisiones de inversión y hacer seguimiento de su historial**.
 
 **Criterios de aceptación:**
 - Se lista todas las operaciones realizadas (compras y ventas).
@@ -177,9 +215,11 @@ Proporciona feedback visual inmediato sobre el desempeño de cada inversión, me
 
 #### Historia de usuario 6
 
-> Como **usuario analista**,  
-> quiero **ver el cambio de valor de mis activos en tiempo real**,  
-> para **tomar decisiones de inversión informadas basadas en la variación de precios**.
+**Requerimiento relacionado:** RF-08
+
+> Como **sistema**,  
+> quiero **calcular y mostrar el cambio de valor de cada activo con indicadores visuales**,  
+> para **proporcionar feedback visual inmediato sobre el desempeño de cada inversión y mejorar la experiencia educativa**.
 
 **Criterios de aceptación:**
 - La cartera muestra el precio actual de cada activo.
@@ -190,9 +230,11 @@ Proporciona feedback visual inmediato sobre el desempeño de cada inversión, me
 
 #### Historia de usuario 7
 
+**Requerimientos relacionados:** RF-02, RF-03
+
 > Como **usuario principiante**,  
-> quiero **tener una interfaz clara y fácil de navegar**,  
-> para **aprender a operar en el simulador sin dificultades y sin necesidad de documentación externa**.
+> quiero **navegar y operar en el sistema de forma clara y sencilla**,  
+> para **aprender a usar el simulador sin dificultades y sin necesidad de documentación externa**.
 
 **Criterios de aceptación:**
 - La interfaz presenta un sidebar intuitivo con etiquetas claras.
@@ -212,10 +254,11 @@ A continuación se detallan los casos de uso asociados al requerimiento RF-02, e
 ### Use Case 1
 
 **Identificador:** CU-01  
-**Nombre:** Navegar el simulador mediante sidebar  
+**Nombre:** Navegar entre secciones del simulador  
+**Requerimiento relacionado:** RF-02  
 
 **Descripción:**  
-El usuario navega por las distintas secciones del simulador utilizando un sidebar lateral.
+El usuario navega por las distintas secciones del simulador.
 
 **Actores:**
 - Usuario del simulador
@@ -246,9 +289,10 @@ El usuario navega por las distintas secciones del simulador utilizando un sideba
 
 **Identificador:** CU-02  
 **Nombre:** Visualizar cartera de cuenta  
+**Requerimiento relacionado:** RF-03  
 
 **Descripción:**  
-El usuario consulta un resumen del estado de su cuenta mediante la cartera.
+El usuario consulta un resumen del estado de su cuenta.
 
 **Actores:**
 - Usuario del simulador
@@ -272,6 +316,7 @@ El usuario consulta un resumen del estado de su cuenta mediante la cartera.
 
 **Identificador:** CU-03  
 **Nombre:** Realizar compra de activo  
+**Requerimiento relacionado:** RF-04  
 
 **Descripción:**  
 El usuario realiza una compra de un activo disponible en el simulador.
@@ -300,9 +345,10 @@ El usuario realiza una compra de un activo disponible en el simulador.
 
 **Identificador:** CU-04  
 **Nombre:** Realizar venta de activo  
+**Requerimiento relacionado:** RF-05  
 
 **Descripción:**  
-El usuario vende un activo que posee en su cartera.
+El usuario vende un activo que posee.
 
 **Actores:**
 - Usuario del simulador
@@ -327,9 +373,10 @@ El usuario vende un activo que posee en su cartera.
 
 **Identificador:** CU-05  
 **Nombre:** Visualizar cartera de activos  
+**Requerimiento relacionado:** RF-06  
 
 **Descripción:**  
-El usuario consulta los activos que posee en su cartera.
+El usuario consulta los activos que posee.
 
 **Actores:**
 - Usuario del simulador
@@ -346,6 +393,7 @@ El usuario consulta los activos que posee en su cartera.
 
 **Identificador:** CU-06  
 **Nombre:** Consultar historial de operaciones  
+**Requerimiento relacionado:** RF-07  
 
 **Descripción:**  
 El usuario visualiza las operaciones realizadas anteriormente.
@@ -378,9 +426,10 @@ El usuario visualiza las operaciones realizadas anteriormente.
 
 **Identificador:** CU-07  
 **Nombre:** Visualizar cambios de valor de activos  
+**Requerimiento relacionado:** RF-08  
 
 **Descripción:**  
-El usuario consulta el cambio de valor de sus activos en tiempo real, incluyendo ganancias o pérdidas.
+El usuario consulta el cambio de valor de sus activos.
 
 **Actores:**
 - Usuario del simulador
@@ -391,7 +440,7 @@ El usuario consulta el cambio de valor de sus activos en tiempo real, incluyendo
 
 **Post condiciones:**
 - Se muestra el cambio de valor de cada activo.
-- La información está disponible en la cartera.
+- La información está disponible para el usuario.
 
 #### Secuencia normal
 
@@ -467,7 +516,7 @@ Para esta segunda instancia, se ejecutó ESLint sobre el directorio `src/` inclu
 - Cumplimiento de convenciones de nomenclatura (camelCase, nombres descriptivos).
 - Ausencia de variables no utilizadas.
 - Consistencia en indentación y formato.
-- No hay prácticas desaconsejadas o antipatrones detectados.
+- No hay prácticas desaconsejadas o antipatrones detectados. El código evita el uso de `var` (utiliza `let` y `const` apropiadamente), no presenta funciones excesivamente largas, mantiene responsabilidades claras en cada módulo, y utiliza estructuras de control simples sin anidamientos excesivos. Además, se respetan los principios de modularidad separando correctamente el dominio de la interfaz.
 
 ![imagen de esLint con 0 errores y 0 warnings](imagen.png)
 
@@ -514,7 +563,9 @@ Las Heurísticas de Nielsen son 10 principios fundamentales para diseño de inte
 
 9. **Ayudar a usuarios a reconocer, diagnosticar y recuperarse de errores:** El sistema proporciona mensajes de error claros (ej: "Saldo insuficiente") que indican el problema y, implícitamente, la solución. Los validadores previenen que se llegue a estados de error críticos.
 
-10. **Ayuda y documentación:** Aunque el sistema está diseñado para ser intuitivo, cada sección cuenta con etiquetas y nombres descriptivos que sirven como documentación inline. Los criterios de aceptación especificados en las historias de usuario documentan el comportamiento esperado.
+10. **Ayuda y documentación:** Aunque el sistema está diseñado para ser intuitivo, cada sección cuenta con etiquetas y nombres descriptivos que sirven como guía contextual. Los botones tienen labels claros que indican su función ("Comprar", "Vender"), y la cartera presenta las métricas con nombres autoexplicativos que no requieren consultar documentación externa para comprender su significado.
+
+> **Nota:** Las heurísticas descritas se evidencian visualmente en la interfaz implementada. Se pueden observar ejemplos concretos en las capturas de pantalla incluidas en la sección de Accesibilidad (validación con WAVE) y a lo largo del documento, donde se muestra el sidebar de navegación, la cartera consolidada, y los formularios de operación que implementan estas mejores prácticas de diseño.
 
 ### Accesibilidad
 
@@ -622,7 +673,7 @@ npm test -- --coverage
 - Acelera el ciclo de feedback: una sola ejecución confirma integridad de la capa de dominio.
 - Eleva la confianza al desplegar cambios de UI sabiendo que la lógica financiera sigue intacta.
 
-![Captura de todas las pruebas bien](image-1.png)
+![Captura de el test pasado al 100 prociento](image-7.png)
 
 ## Testing exploratorio
 
