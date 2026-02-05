@@ -38,7 +38,9 @@ export class Position {
       throw new Error("La posición no está correctamente inicializada");
     }
 
-    return (this.getAsset().getPrice() - this.getAvgPrice()) * this.getQuantity();
+    return (
+      (this.getAsset().getPrice() - this.getAvgPrice()) * this.getQuantity()
+    );
   }
 
   applyBuy(quantity, price) {

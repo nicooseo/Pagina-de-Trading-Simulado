@@ -67,7 +67,6 @@ function saveAccountToStorage() {
   }
 }
 
-// eslint-disable-next-line max-statements
 function loadAccountFromStorage() {
   try {
     persistenceManager.load();

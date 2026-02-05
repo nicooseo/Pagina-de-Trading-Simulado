@@ -96,7 +96,7 @@ describe("Account", () => {
 
   test("debe usar getters y setters correctamente", () => {
     const account = new Account("Mi Cuenta", "SIMULADO", 5000);
-    
+
     expect(account.getName()).toBe("Mi Cuenta");
     account.setName("Nueva Cuenta");
     expect(account.getName()).toBe("Nueva Cuenta");
@@ -112,7 +112,7 @@ describe("Account", () => {
 
   test("debe retornar las posiciones y trades correctamente", () => {
     const account = new Account("Test", "SIMULADO", 100000);
-    
+
     expect(account.getPositions()).toEqual([]);
     expect(account.getTrades()).toEqual([]);
 

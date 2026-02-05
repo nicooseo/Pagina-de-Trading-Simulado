@@ -1,367 +1,531 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Simulador de inversiones con criptomonedas. Practica operaciones de trading sin riesgo real." />
-  <title>Simulador de Inversiones - Trading</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Simulador de inversiones con criptomonedas. Practica operaciones de trading sin riesgo real."
+    />
+    <title>Simulador de Inversiones - Trading</title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
-  <link href="style.css" rel="stylesheet" />
-</head>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
 
-<body class="trading-app">
-  <h1 class="visually-hidden">Simulador de Inversiones - Trading</h1>
+  <body class="trading-app">
+    <h1 class="visually-hidden">Simulador de Inversiones - Trading</h1>
 
-  <!-- TOP NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-light top-navbar" role="navigation" aria-label="Barra de navegación principal">
-    <div class="container-fluid">
-      <a class="navbar-brand ps-3 fw-bold d-flex align-items-center" href="index.html">
-        <i class="bi bi-graph-up text-gradient me-2 fs-5"></i>
-        <span>Trading Simulator</span>
-      </a>
-      <span class="navbar-text badge bg-success-subtle text-success-emphasis ms-auto me-3">
-        <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>MODO SIMULADO
-      </span>
-    </div>
-  </nav>
-
-  <!-- SIDEBAR + MAIN CONTENT LAYOUT -->
-  <div class="app-layout">
-    <!-- SIDEBAR NAVIGATION -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <h2 class="h6 mb-0 text-muted">NAVEGACIÓN</h2>
+    <!-- TOP NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light top-navbar"
+      role="navigation"
+      aria-label="Barra de navegación principal"
+    >
+      <div class="container-fluid">
+        <a
+          class="navbar-brand ps-3 fw-bold d-flex align-items-center"
+          href="index.html"
+        >
+          <i class="bi bi-graph-up text-gradient me-2 fs-5"></i>
+          <span>Trading Simulator</span>
+        </a>
+        <span
+          class="navbar-text badge bg-success-subtle text-success-emphasis ms-auto me-3"
+        >
+          <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem"></i>MODO
+          SIMULADO
+        </span>
       </div>
-      <nav class="sidebar-nav" role="navigation" aria-label="Navegación principal de tabs">
-        <button class="sidebar-tab active" data-tab="cartera" title="Ver resumen y saldo">
-          <i class="bi bi-speedometer2"></i>
-          <span>Cartera</span>
-        </button>
-        <button class="sidebar-tab" data-tab="trade" title="Comprar y vender activos">
-          <i class="bi bi-lightning-charge"></i>
-          <span>Operar</span>
-        </button>
-        <button class="sidebar-tab" data-tab="portfolio" title="Ver tus posiciones abiertas">
-          <i class="bi bi-briefcase"></i>
-          <span>Cartera</span>
-        </button>
-        <button class="sidebar-tab" data-tab="history" title="Historial de operaciones">
-          <i class="bi bi-clock-history"></i>
-          <span>Historial</span>
-        </button>
-      </nav>
-    </aside>
+    </nav>
 
-    <!-- MAIN CONTENT AREA -->
-    <main class="main-content">
-    <!-- Alerts with smooth animations -->
-    <div id="alerts" class="mb-4" role="region" aria-live="polite" aria-atomic="true"></div>
+    <!-- SIDEBAR + MAIN CONTENT LAYOUT -->
+    <div class="app-layout">
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2 class="h6 mb-0 text-muted">NAVEGACIÓN</h2>
+        </div>
+        <nav
+          class="sidebar-nav"
+          role="navigation"
+          aria-label="Navegación principal de tabs"
+        >
+          <button
+            class="sidebar-tab active"
+            data-tab="cartera"
+            title="Ver resumen y saldo"
+          >
+            <i class="bi bi-speedometer2"></i>
+            <span>Cartera</span>
+          </button>
+          <button
+            class="sidebar-tab"
+            data-tab="trade"
+            title="Comprar y vender activos"
+          >
+            <i class="bi bi-lightning-charge"></i>
+            <span>Operar</span>
+          </button>
+          <button
+            class="sidebar-tab"
+            data-tab="portfolio"
+            title="Ver tus posiciones abiertas"
+          >
+            <i class="bi bi-briefcase"></i>
+            <span>Cartera</span>
+          </button>
+          <button
+            class="sidebar-tab"
+            data-tab="history"
+            title="Historial de operaciones"
+          >
+            <i class="bi bi-clock-history"></i>
+            <span>Historial</span>
+          </button>
+        </nav>
+      </aside>
 
-    <!-- ╔═══════════════════════════════════════════════════════════╗
+      <!-- MAIN CONTENT AREA -->
+      <main class="main-content">
+        <!-- Alerts with smooth animations -->
+        <div
+          id="alerts"
+          class="mb-4"
+          role="region"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <!-- ╔═══════════════════════════════════════════════════════════╗
          ║             TAB 1: CARTERA (INICIO)                        ║
          ╚═══════════════════════════════════════════════════════════╝ -->
-    <section id="tab-cartera" class="tab-section active" aria-labelledby="cartera-title">
-      <div class="container-fluid">
-        <div class="mb-5">
-          <h2 id="cartera-title" class="page-title">Cartera</h2>
-          <p class="text-muted">Resumen de tu cuenta y saldo disponible</p>
-        </div>
-
-        <!-- BALANCE CARD HERO -->
-        <div class="balance-hero mb-4">
-          <div class="balance-card">
-            <div class="balance-label">SALDO DISPONIBLE</div>
-            <div class="balance-amount" id="top-balance">$0.00</div>
-            <div class="balance-note"><i class="bi bi-info-circle me-1"></i>Capital simulado. Sin dinero real.</div>
-          </div>
-        </div>
-
-        <!-- QUICK STATS -->
-        <div class="row g-3 mb-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="stat-card">
-              <div class="stat-icon text-success">
-                <i class="bi bi-graph-up"></i>
-              </div>
-              <div class="stat-content">
-                <div class="stat-label">Valor Portafolio</div>
-                <div class="stat-value" id="portfolio-value-card">$0.00</div>
-                <div class="stat-detail" id="portfolio-qty-card">0 posiciones</div>
-              </div>
+        <section
+          id="tab-cartera"
+          class="tab-section active"
+          aria-labelledby="cartera-title"
+        >
+          <div class="container-fluid">
+            <div class="mb-5">
+              <h2 id="cartera-title" class="page-title">Cartera</h2>
+              <p class="text-muted">Resumen de tu cuenta y saldo disponible</p>
             </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="stat-card">
-              <div class="stat-icon text-info">
-                <i class="bi bi-clock-history"></i>
-              </div>
-              <div class="stat-content">
-                <div class="stat-label">Operaciones</div>
-                <div class="stat-value" id="trades-count">0</div>
-                <div class="stat-detail">Historial</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="stat-card">
-              <div class="stat-icon text-warning">
-                <i class="bi bi-lightning-charge"></i>
-              </div>
-              <div class="stat-content">
-                <div class="stat-label">Activos</div>
-                <div class="stat-value" id="asset-count-cartera">0</div>
-                <div class="stat-detail">Disponibles</div>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- DEPOSIT/WITHDRAW SECTION -->
-        <div class="row g-3">
-          <div class="col-lg-6">
-            <div class="card border-0 shadow-sm">
-              <div class="card-header bg-gradient-primary border-0 py-3">
-                <h3 class="mb-0 h5"><i class="bi bi-cash-coin me-2"></i>Gestión de Fondos</h3>
-              </div>
-              <div class="card-body">
-                <div class="input-group input-group-lg mb-3">
-                  <input
-                    id="funds-amount"
-                    type="number"
-                    class="form-control form-control-lg"
-                    placeholder="Ingresa monto"
-                    min="0"
-                    step="100"
-                    aria-label="Monto para depositar o retirar"
-                  />
-                </div>
-                <div class="d-grid gap-2 d-sm-flex">
-                  <button id="btn-deposit" class="btn btn-success btn-lg flex-grow-1" type="button" title="Agregar dinero simulado">
-                    <i class="bi bi-plus-circle me-2"></i>Depósito
-                  </button>
-                  <button id="btn-withdraw" class="btn btn-outline-danger btn-lg flex-grow-1" type="button" title="Retirar dinero simulado">
-                    <i class="bi bi-dash-circle me-2"></i>Retiro
-                  </button>
+            <!-- BALANCE CARD HERO -->
+            <div class="balance-hero mb-4">
+              <div class="balance-card">
+                <div class="balance-label">SALDO DISPONIBLE</div>
+                <div class="balance-amount" id="top-balance">$0.00</div>
+                <div class="balance-note">
+                  <i class="bi bi-info-circle me-1"></i>Capital simulado. Sin
+                  dinero real.
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ╔═══════════════════════════════════════════════════════════╗
+            <!-- QUICK STATS -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6 col-lg-4">
+                <div class="stat-card">
+                  <div class="stat-icon text-success">
+                    <i class="bi bi-graph-up"></i>
+                  </div>
+                  <div class="stat-content">
+                    <div class="stat-label">Valor Portafolio</div>
+                    <div class="stat-value" id="portfolio-value-card">
+                      $0.00
+                    </div>
+                    <div class="stat-detail" id="portfolio-qty-card">
+                      0 posiciones
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="stat-card">
+                  <div class="stat-icon text-info">
+                    <i class="bi bi-clock-history"></i>
+                  </div>
+                  <div class="stat-content">
+                    <div class="stat-label">Operaciones</div>
+                    <div class="stat-value" id="trades-count">0</div>
+                    <div class="stat-detail">Historial</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="stat-card">
+                  <div class="stat-icon text-warning">
+                    <i class="bi bi-lightning-charge"></i>
+                  </div>
+                  <div class="stat-content">
+                    <div class="stat-label">Activos</div>
+                    <div class="stat-value" id="asset-count-cartera">0</div>
+                    <div class="stat-detail">Disponibles</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DEPOSIT/WITHDRAW SECTION -->
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-gradient-primary border-0 py-3">
+                    <h3 class="mb-0 h5">
+                      <i class="bi bi-cash-coin me-2"></i>Gestión de Fondos
+                    </h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="input-group input-group-lg mb-3">
+                      <input
+                        id="funds-amount"
+                        type="number"
+                        class="form-control form-control-lg"
+                        placeholder="Ingresa monto"
+                        min="0"
+                        step="100"
+                        aria-label="Monto para depositar o retirar"
+                      />
+                    </div>
+                    <div class="d-grid gap-2 d-sm-flex">
+                      <button
+                        id="btn-deposit"
+                        class="btn btn-success btn-lg flex-grow-1"
+                        type="button"
+                        title="Agregar dinero simulado"
+                      >
+                        <i class="bi bi-plus-circle me-2"></i>Depósito
+                      </button>
+                      <button
+                        id="btn-withdraw"
+                        class="btn btn-outline-danger btn-lg flex-grow-1"
+                        type="button"
+                        title="Retirar dinero simulado"
+                      >
+                        <i class="bi bi-dash-circle me-2"></i>Retiro
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ╔═══════════════════════════════════════════════════════════╗
          ║             TAB 2: OPERAR (COMPRA/VENTA)                  ║
          ╚═══════════════════════════════════════════════════════════╝ -->
-    <section id="tab-trade" class="tab-section" aria-labelledby="trade-title">
-      <div class="container-fluid">
-        <div class="mb-5">
-          <h2 id="trade-title" class="page-title">Operar</h2>
-          <p class="text-muted">Compra y vende criptomonedas en modo simulado</p>
-        </div>
-
-        <div class="row g-4">
-          <!-- LEFT: ASSET LIST -->
-          <div class="col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-              <div class="card-header bg-gradient-info border-0 py-3">
-                <h3 class="mb-0 h5"><i class="bi bi-coin me-2"></i>Activos</h3>
-              </div>
-              <div class="card-body p-0 d-flex flex-column">
-                <div class="px-3 pt-3 pb-2">
-                  <div class="input-group input-group-sm">
-                    <i class="bi bi-search input-group-text bg-white border-end-0"></i>
-                    <input
-                      id="asset-search"
-                      class="form-control border-start-0"
-                      placeholder="Buscar (BTC, ETH...)"
-                      aria-label="Buscar activo"
-                    />
-                  </div>
-                </div>
-                <div class="flex-grow-1 overflow-auto px-2" style="max-height: 65vh;">
-                  <ul id="asset-list" class="list-group list-group-flush" role="list" aria-label="Lista de activos">
-                    <!-- Loaded dynamically -->
-                  </ul>
-                </div>
-                <div class="px-3 py-2 border-top bg-light small text-muted">
-                  <i class="bi bi-info-circle me-1"></i>Selecciona un activo
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- CENTER: ASSET DETAILS -->
-          <div class="col-lg-5">
-            <div class="card border-0 shadow-sm mb-4">
-              <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-start mb-4">
-                  <div>
-                    <h3 id="asset-name" class="h3 mb-1 fw-bold">Selecciona un activo</h3>
-                    <p id="asset-detail" class="text-muted small mb-0">
-                      <span id="asset-ticker">--</span>
-                    </p>
-                  </div>
-                  <span id="asset-badge" class="badge bg-secondary">N/A</span>
-                </div>
-
-                <div class="metrics-grid mb-4">
-                  <div class="metric">
-                    <div class="metric-label">Precio actual</div>
-                    <h4 id="asset-price-main" class="metric-value text-primary">--</h4>
-                    <small class="text-success" id="price-change"><i class="bi bi-arrow-up me-1"></i>+0%</small>
-                  </div>
-                  <div class="metric">
-                    <div class="metric-label">Tu saldo</div>
-                    <h4 id="balance" class="metric-value text-success">--</h4>
-                  </div>
-                  <div class="metric">
-                    <div class="metric-label">Portafolio</div>
-                    <h4 id="portfolio-value" class="metric-value text-info">--</h4>
-                  </div>
-                </div>
-              </div>
+        <section
+          id="tab-trade"
+          class="tab-section"
+          aria-labelledby="trade-title"
+        >
+          <div class="container-fluid">
+            <div class="mb-5">
+              <h2 id="trade-title" class="page-title">Operar</h2>
+              <p class="text-muted">
+                Compra y vende criptomonedas en modo simulado
+              </p>
             </div>
 
-            <!-- COMPARISON CARD -->
-            <div class="card border-0 shadow-sm">
-              <div class="card-header bg-light border-0 py-3 d-flex justify-content-between align-items-center">
-                <h3 class="mb-0 h5"><i class="bi bi-shuffle text-info me-2"></i>Comparar</h3>
-                <button id="btn-clear-compare" class="btn btn-sm btn-outline-secondary" type="button" title="Limpiar">
-                  <i class="bi bi-x-lg"></i>
-                </button>
-              </div>
-              <div class="card-body">
-                <div id="compare-section" class="d-flex gap-2 flex-wrap" role="region" aria-live="polite">
-                  <small class="text-muted">
-                    <i class="bi bi-info-circle me-1"></i>Haz clic en activos para compararlos
-                  </small>
+            <div class="row g-4">
+              <!-- LEFT: ASSET LIST -->
+              <div class="col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-header bg-gradient-info border-0 py-3">
+                    <h3 class="mb-0 h5">
+                      <i class="bi bi-coin me-2"></i>Activos
+                    </h3>
+                  </div>
+                  <div class="card-body p-0 d-flex flex-column">
+                    <div class="px-3 pt-3 pb-2">
+                      <div class="input-group input-group-sm">
+                        <i
+                          class="bi bi-search input-group-text bg-white border-end-0"
+                        ></i>
+                        <input
+                          id="asset-search"
+                          class="form-control border-start-0"
+                          placeholder="Buscar (BTC, ETH...)"
+                          aria-label="Buscar activo"
+                        />
+                      </div>
+                    </div>
+                    <div
+                      class="flex-grow-1 overflow-auto px-2"
+                      style="max-height: 65vh"
+                    >
+                      <ul
+                        id="asset-list"
+                        class="list-group list-group-flush"
+                        role="list"
+                        aria-label="Lista de activos"
+                      >
+                        <!-- Loaded dynamically -->
+                      </ul>
+                    </div>
+                    <div class="px-3 py-2 border-top bg-light small text-muted">
+                      <i class="bi bi-info-circle me-1"></i>Selecciona un activo
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- RIGHT: TRADE PANEL -->
-          <div class="col-lg-4">
-            <div class="trade-panel">
-              <div class="trade-panel-header">
-                <h3 class="h5 mb-0"><i class="bi bi-lightning-charge me-2"></i>Panel de Operación</h3>
-              </div>
-              <div class="trade-panel-body">
-                <form id="trade-form" class="space-y-3">
-                  <div>
-                    <label for="quantity-input" class="form-label small fw-semibold">Cantidad</label>
-                    <input
-                      id="quantity-input"
-                      type="number"
-                      class="form-control form-control-lg"
-                      placeholder="0.00"
-                      min="0"
-                      step="0.01"
-                      aria-label="Cantidad a comprar o vender"
-                    />
+              <!-- CENTER: ASSET DETAILS -->
+              <div class="col-lg-5">
+                <div class="card border-0 shadow-sm mb-4">
+                  <div class="card-body p-4">
+                    <div
+                      class="d-flex justify-content-between align-items-start mb-4"
+                    >
+                      <div>
+                        <h3 id="asset-name" class="h3 mb-1 fw-bold">
+                          Selecciona un activo
+                        </h3>
+                        <p id="asset-detail" class="text-muted small mb-0">
+                          <span id="asset-ticker">--</span>
+                        </p>
+                      </div>
+                      <span id="asset-badge" class="badge bg-secondary"
+                        >N/A</span
+                      >
+                    </div>
+
+                    <div class="metrics-grid mb-4">
+                      <div class="metric">
+                        <div class="metric-label">Precio actual</div>
+                        <h4
+                          id="asset-price-main"
+                          class="metric-value text-primary"
+                        >
+                          --
+                        </h4>
+                        <small class="text-success" id="price-change"
+                          ><i class="bi bi-arrow-up me-1"></i>+0%</small
+                        >
+                      </div>
+                      <div class="metric">
+                        <div class="metric-label">Tu saldo</div>
+                        <h4 id="balance" class="metric-value text-success">
+                          --
+                        </h4>
+                      </div>
+                      <div class="metric">
+                        <div class="metric-label">Portafolio</div>
+                        <h4 id="portfolio-value" class="metric-value text-info">
+                          --
+                        </h4>
+                      </div>
+                    </div>
                   </div>
-                  <div class="d-grid gap-2">
-                    <button id="btn-buy" class="btn btn-success btn-lg" type="button" title="Comprar activo">
-                      <i class="bi bi-arrow-down-circle me-2"></i>COMPRAR
+                </div>
+
+                <!-- COMPARISON CARD -->
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-header bg-light border-0 py-3 d-flex justify-content-between align-items-center"
+                  >
+                    <h3 class="mb-0 h5">
+                      <i class="bi bi-shuffle text-info me-2"></i>Comparar
+                    </h3>
+                    <button
+                      id="btn-clear-compare"
+                      class="btn btn-sm btn-outline-secondary"
+                      type="button"
+                      title="Limpiar"
+                    >
+                      <i class="bi bi-x-lg"></i>
                     </button>
-                    <button id="btn-sell" class="btn btn-danger btn-lg" type="button" title="Vender activo">
-                      <i class="bi bi-arrow-up-circle me-2"></i>VENDER
-                    </button>
                   </div>
-                </form>
+                  <div class="card-body">
+                    <div
+                      id="compare-section"
+                      class="d-flex gap-2 flex-wrap"
+                      role="region"
+                      aria-live="polite"
+                    >
+                      <small class="text-muted">
+                        <i class="bi bi-info-circle me-1"></i>Haz clic en
+                        activos para compararlos
+                      </small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: TRADE PANEL -->
+              <div class="col-lg-4">
+                <div class="trade-panel">
+                  <div class="trade-panel-header">
+                    <h3 class="h5 mb-0">
+                      <i class="bi bi-lightning-charge me-2"></i>Panel de
+                      Operación
+                    </h3>
+                  </div>
+                  <div class="trade-panel-body">
+                    <form id="trade-form" class="space-y-3">
+                      <div>
+                        <label
+                          for="quantity-input"
+                          class="form-label small fw-semibold"
+                          >Cantidad</label
+                        >
+                        <input
+                          id="quantity-input"
+                          type="number"
+                          class="form-control form-control-lg"
+                          placeholder="0.00"
+                          min="0"
+                          step="0.01"
+                          aria-label="Cantidad a comprar o vender"
+                        />
+                      </div>
+                      <div class="d-grid gap-2">
+                        <button
+                          id="btn-buy"
+                          class="btn btn-success btn-lg"
+                          type="button"
+                          title="Comprar activo"
+                        >
+                          <i class="bi bi-arrow-down-circle me-2"></i>COMPRAR
+                        </button>
+                        <button
+                          id="btn-sell"
+                          class="btn btn-danger btn-lg"
+                          type="button"
+                          title="Vender activo"
+                        >
+                          <i class="bi bi-arrow-up-circle me-2"></i>VENDER
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ╔═══════════════════════════════════════════════════════════╗
+        <!-- ╔═══════════════════════════════════════════════════════════╗
          ║             TAB 3: CARTERA (POSICIONES)                   ║
          ╚═══════════════════════════════════════════════════════════╝ -->
-    <section id="tab-portfolio" class="tab-section" aria-labelledby="portfolio-title">
-      <div class="container-fluid">
-        <div class="mb-5">
-          <h2 id="portfolio-title" class="page-title">Mi Cartera</h2>
-          <p class="text-muted">Tus posiciones abiertas y rendimiento</p>
-        </div>
+        <section
+          id="tab-portfolio"
+          class="tab-section"
+          aria-labelledby="portfolio-title"
+        >
+          <div class="container-fluid">
+            <div class="mb-5">
+              <h2 id="portfolio-title" class="page-title">Mi Cartera</h2>
+              <p class="text-muted">Tus posiciones abiertas y rendimiento</p>
+            </div>
 
-        <div class="card border-0 shadow-sm">
-          <div class="card-header bg-gradient-warning border-0 py-3">
-            <h3 class="mb-0 h5"><i class="bi bi-briefcase me-2"></i>Posiciones Abiertas</h3>
-          </div>
-          <div class="card-body p-0">
-            <ul id="positions-list" class="list-group list-group-flush" role="list" aria-label="Posiciones abiertas">
-              <!-- Loaded dynamically -->
-            </ul>
-            <div id="positions-empty" class="p-5 text-center text-muted">
-              <i class="bi bi-inbox empty-state-icon"></i>
-              <p class="mb-0 mt-3">No tienes posiciones abiertas</p>
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-gradient-warning border-0 py-3">
+                <h3 class="mb-0 h5">
+                  <i class="bi bi-briefcase me-2"></i>Posiciones Abiertas
+                </h3>
+              </div>
+              <div class="card-body p-0">
+                <ul
+                  id="positions-list"
+                  class="list-group list-group-flush"
+                  role="list"
+                  aria-label="Posiciones abiertas"
+                >
+                  <!-- Loaded dynamically -->
+                </ul>
+                <div id="positions-empty" class="p-5 text-center text-muted">
+                  <i class="bi bi-inbox empty-state-icon"></i>
+                  <p class="mb-0 mt-3">No tienes posiciones abiertas</p>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ╔═══════════════════════════════════════════════════════════╗
+        <!-- ╔═══════════════════════════════════════════════════════════╗
          ║             TAB 4: HISTORIAL (TRADES)                     ║
          ╚═══════════════════════════════════════════════════════════╝ -->
-    <section id="tab-history" class="tab-section" aria-labelledby="history-title">
-      <div class="container-fluid">
-        <div class="mb-5 d-flex justify-content-between align-items-center">
-          <div>
-            <h2 id="history-title" class="page-title">Historial</h2>
-            <p class="text-muted">Todas tus operaciones realizadas</p>
-          </div>
-          <button id="btn-export-csv" class="btn btn-outline-primary" type="button" title="Descargar historial en CSV">
-            <i class="bi bi-download me-2"></i>Descargar CSV
-          </button>
-        </div>
+        <section
+          id="tab-history"
+          class="tab-section"
+          aria-labelledby="history-title"
+        >
+          <div class="container-fluid">
+            <div class="mb-5 d-flex justify-content-between align-items-center">
+              <div>
+                <h2 id="history-title" class="page-title">Historial</h2>
+                <p class="text-muted">Todas tus operaciones realizadas</p>
+              </div>
+              <button
+                id="btn-export-csv"
+                class="btn btn-outline-primary"
+                type="button"
+                title="Descargar historial en CSV"
+              >
+                <i class="bi bi-download me-2"></i>Descargar CSV
+              </button>
+            </div>
 
-        <div class="card border-0 shadow-sm">
-          <div class="card-body p-0">
-            <ul id="trades-list" class="list-group list-group-flush" role="list" aria-label="Historial de trades">
-              <!-- Loaded dynamically -->
-            </ul>
-            <div id="trades-empty" class="p-5 text-center text-muted">
-              <i class="bi bi-inbox empty-state-icon"></i>
-              <p class="mb-0 mt-3">No hay operaciones registradas</p>
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-0">
+                <ul
+                  id="trades-list"
+                  class="list-group list-group-flush"
+                  role="list"
+                  aria-label="Historial de trades"
+                >
+                  <!-- Loaded dynamically -->
+                </ul>
+                <div id="trades-empty" class="p-5 text-center text-muted">
+                  <i class="bi bi-inbox empty-state-icon"></i>
+                  <p class="mb-0 mt-3">No hay operaciones registradas</p>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </main>
+    </div>
 
-    </main>
-  </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      document.addEventListener("DOMContentLoaded", function () {
+        // TAB NAVIGATION HANDLER
+        const tabs = document.querySelectorAll(".sidebar-tab");
+        const sections = document.querySelectorAll(".tab-section");
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module">
-    document.addEventListener('DOMContentLoaded', function () {
-      // TAB NAVIGATION HANDLER
-      const tabs = document.querySelectorAll('.sidebar-tab');
-      const sections = document.querySelectorAll('.tab-section');
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const tabName = this.dataset.tab;
+            tabs.forEach((t) => t.classList.remove("active"));
+            sections.forEach((s) => s.classList.remove("active"));
+            this.classList.add("active");
+            document.getElementById(`tab-${tabName}`).classList.add("active");
+          });
+        });
 
-      tabs.forEach(tab => {
-        tab.addEventListener('click', function () {
-          const tabName = this.dataset.tab;
-          tabs.forEach(t => t.classList.remove('active'));
-          sections.forEach(s => s.classList.remove('active'));
-          this.classList.add('active');
-          document.getElementById(`tab-${tabName}`).classList.add('active');
+        // BOOTSTRAP TOOLTIPS
+        const tooltipTriggerList = [].slice.call(
+          document.querySelectorAll('[data-bs-toggle="tooltip"]'),
+        );
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl, {
+            delay: { show: 300, hide: 100 },
+            trigger: "hover focus",
+          });
         });
       });
-
-      // BOOTSTRAP TOOLTIPS
-      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-      tooltipTriggerList.map(function (tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl, { delay: { show: 300, hide: 100 }, trigger: 'hover focus' });
-      });
-    });
-  </script>
-  <script type="module" src="trade.js"></script>
-</body>
+    </script>
+    <script type="module" src="trade.js"></script>
+  </body>
 </html>

@@ -1,10 +1,18 @@
-
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at top, #f3f7ff 0, #eef2f7 35%, #dde3f0 100%);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #f3f7ff 0,
+    #eef2f7 35%,
+    #dde3f0 100%
+  );
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
-
 
 .navbar {
   margin-bottom: 24px;
@@ -25,7 +33,6 @@ body {
   margin-right: 8px;
 }
 
-
 .nav-pills .nav-link {
   border-radius: 999px;
   font-size: 0.9rem;
@@ -36,16 +43,19 @@ body {
   background: linear-gradient(135deg, #2563eb, #22c55e);
 }
 
-
 .sim-card {
   max-width: 980px;
   margin-bottom: 40px;
   border: 1px solid rgba(15, 23, 42, 0.06);
 }
 
-
 .hero-panel {
-  background: radial-gradient(circle at top left, #2563eb 0, #1e293b 55%, #020617 100%);
+  background: radial-gradient(
+    circle at top left,
+    #2563eb 0,
+    #1e293b 55%,
+    #020617 100%
+  );
   color: #e5e7eb;
 }
 
@@ -87,7 +97,6 @@ body {
   margin-top: 0.25rem;
 }
 
-
 .title {
   font-size: 1.35rem;
   font-weight: 600;
@@ -99,7 +108,6 @@ body {
   color: #374151;
   margin-bottom: 1.1rem;
 }
-
 
 .form-label {
   font-size: 0.9rem;
@@ -120,12 +128,10 @@ body {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-
 .btn-primary {
   border-radius: 999px;
   font-size: 0.9rem;
 }
-
 
 #countries-list {
   margin-top: 0.5rem;
@@ -144,8 +150,6 @@ body {
   padding: 0 1rem;
 }
 
-
-
 #alerts {
   z-index: 1050;
   position: fixed;
@@ -161,7 +165,7 @@ body {
 }
 #alerts .alert {
   pointer-events: auto;
-  box-shadow: 0 2px 16px 0 rgba(30,41,59,0.08);
+  box-shadow: 0 2px 16px 0 rgba(30, 41, 59, 0.08);
   opacity: 1;
   transition: opacity 0.5s;
 }
@@ -170,13 +174,11 @@ body {
   transition: opacity 0.5s;
 }
 
-
 .sticky-balance {
   position: sticky;
   top: 16px;
   z-index: 100;
 }
-
 
 .small-muted {
   font-size: 0.85rem;
@@ -184,21 +186,23 @@ body {
   font-weight: 500;
 }
 
-
 .trading-page {
-  background: radial-gradient(circle at top, #f3f7ff 0, #eef2f7 35%, #dde3f0 100%);
+  background: radial-gradient(
+    circle at top,
+    #f3f7ff 0,
+    #eef2f7 35%,
+    #dde3f0 100%
+  );
 }
 
 .trading-container {
   max-width: 1180px;
 }
 
-
 .trading-card {
   border-radius: 1.1rem;
   box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
 }
-
 
 .trading-summary-card {
   border-radius: 999px;
@@ -206,7 +210,6 @@ body {
   background: linear-gradient(135deg, #ffffff, #f3f7ff);
   border: 1px solid rgba(148, 163, 184, 0.3);
 }
-
 
 #asset-list .list-group-item {
   border-radius: 0.9rem;
@@ -219,7 +222,7 @@ body {
     background 0.15s ease;
 }
 #asset-list .list-group-item:hover {
-  box-shadow: 0 4px 12px 0 rgba(30,41,59,0.08);
+  box-shadow: 0 4px 12px 0 rgba(30, 41, 59, 0.08);
   background: #e6f0ff;
   transform: translateY(-1px);
 }
@@ -228,18 +231,15 @@ body {
   font-size: 0.85em;
 }
 
-
 #asset-list .btn-success,
 #asset-list .btn-danger {
   padding-inline: 0.6rem;
 }
 
-
 #compare-section .card {
   border-radius: 0.9rem;
   box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
 }
-
 
 #positions-list .list-group-item,
 #trades-list .list-group-item {
@@ -248,10 +248,9 @@ body {
   border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
-
 .card {
   border-radius: 1.1rem;
-  box-shadow: 0 2px 12px 0 rgba(30,41,59,0.06);
+  box-shadow: 0 2px 12px 0 rgba(30, 41, 59, 0.06);
 }
 .list-group-item {
   border-radius: 0.6rem !important;
@@ -260,7 +259,6 @@ body {
 .card-title {
   font-weight: 600;
 }
-
 
 @media (max-width: 767.98px) {
   .sim-card {
@@ -276,17 +274,14 @@ body {
   }
 }
 
-
 .login-panel {
   background: linear-gradient(to bottom right, #ffffff, #f9fafb);
 }
-
 
 #btn-login {
   border-radius: 999px;
   box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
 }
-
 
 .login-panel .btn-link {
   font-size: 0.8rem;
@@ -303,7 +298,6 @@ body {
   outline-offset: 2px;
   border-radius: 0.25rem;
 }
-
 
 .login-panel ::placeholder {
   color: #6b7280;
@@ -328,7 +322,6 @@ body {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
-
 
 :root {
   --trading-primary: #0d6efd;
@@ -358,7 +351,9 @@ body {
   background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
   border: none;
   border-radius: 12px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .trading-summary-card:hover {
@@ -493,13 +488,11 @@ body.trading-app {
   background-clip: text;
 }
 
-
 .app-layout {
   display: flex;
   height: calc(100vh - 70px);
   gap: 0;
 }
-
 
 .sidebar {
   width: 280px;
@@ -559,7 +552,11 @@ body.trading-app {
 }
 
 .sidebar-tab.active {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.1) 0%,
+    rgba(14, 165, 233, 0.1) 100%
+  );
   color: #2563eb;
   font-weight: 600;
   box-shadow: inset 3px 0 0 #2563eb;
@@ -571,14 +568,12 @@ body.trading-app {
   flex-shrink: 0;
 }
 
-
 .main-content {
   flex: 1;
   overflow-y: auto;
   padding: 2rem;
   background: linear-gradient(135deg, #f3f7ff 0%, #eef2f7 50%, #dde3f0 100%);
 }
-
 
 .tab-section {
   display: none;
@@ -599,7 +594,6 @@ body.trading-app {
     transform: translateY(0);
   }
 }
-
 
 .page-title {
   font-size: 1.875rem;
@@ -654,7 +648,7 @@ body.trading-app {
 }
 
 .balance-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -50%;
   right: -50%;
@@ -712,7 +706,11 @@ body.trading-app {
   justify-content: center;
   font-size: 1.5rem;
   flex-shrink: 0;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.1) 0%,
+    rgba(14, 165, 233, 0.1) 100%
+  );
 }
 
 .stat-label {
@@ -770,7 +768,11 @@ body.trading-app {
 }
 
 .bg-gradient-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--info) 100%) !important;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--info) 100%
+  ) !important;
   color: white !important;
   border: none;
 }
@@ -782,11 +784,14 @@ body.trading-app {
 }
 
 .bg-gradient-warning {
-  background: linear-gradient(135deg, var(--warning) 0%, #f97316 100%) !important;
+  background: linear-gradient(
+    135deg,
+    var(--warning) 0%,
+    #f97316 100%
+  ) !important;
   color: white !important;
   border: none;
 }
-
 
 .metrics-grid {
   display: grid;
@@ -821,7 +826,6 @@ body.trading-app {
   margin: 0.25rem 0;
   color: #1e293b;
 }
-
 
 .metric .metric-value.text-primary,
 .metric h4.text-primary {
@@ -988,7 +992,11 @@ body.trading-app {
 }
 
 .list-group-item.active {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.1) 0%,
+    rgba(14, 165, 233, 0.1) 100%
+  );
   color: #2563eb;
   border-left: 3px solid #2563eb;
   padding-left: 0.75rem;
@@ -1099,6 +1107,4 @@ body.trading-app {
   .col-lg-5 {
     width: 100% !important;
   }
-  
-  
 }

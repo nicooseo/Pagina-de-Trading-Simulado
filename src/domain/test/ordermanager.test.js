@@ -26,16 +26,36 @@ describe("OrderManager", () => {
   });
 
   test("debe obtener la primera orden en la lista", () => {
-    const order1 = { action: "BUY", symbol: "BTC", name: "Bitcoin", price: 80000 };
-    const order2 = { action: "SELL", symbol: "ETH", name: "Ethereum", price: 3500 };
+    const order1 = {
+      action: "BUY",
+      symbol: "BTC",
+      name: "Bitcoin",
+      price: 80000,
+    };
+    const order2 = {
+      action: "SELL",
+      symbol: "ETH",
+      name: "Ethereum",
+      price: 3500,
+    };
     orderManager.addOrder(order1);
     orderManager.addOrder(order2);
     expect(orderManager.getCurrentOrder()).toEqual(order1);
   });
 
   test("debe eliminar la orden actual", () => {
-    const order1 = { action: "BUY", symbol: "BTC", name: "Bitcoin", price: 80000 };
-    const order2 = { action: "SELL", symbol: "ETH", name: "Ethereum", price: 3500 };
+    const order1 = {
+      action: "BUY",
+      symbol: "BTC",
+      name: "Bitcoin",
+      price: 80000,
+    };
+    const order2 = {
+      action: "SELL",
+      symbol: "ETH",
+      name: "Ethereum",
+      price: 3500,
+    };
     orderManager.addOrder(order1);
     orderManager.addOrder(order2);
     orderManager.clearCurrentOrder();
@@ -43,7 +63,12 @@ describe("OrderManager", () => {
   });
 
   test("debe limpiar todas las órdenes", () => {
-    orderManager.addOrder({ action: "BUY", symbol: "BTC", name: "Bitcoin", price: 80000 });
+    orderManager.addOrder({
+      action: "BUY",
+      symbol: "BTC",
+      name: "Bitcoin",
+      price: 80000,
+    });
     orderManager.clearAll();
     expect(orderManager.hasOrders()).toBe(false);
   });
@@ -63,8 +88,20 @@ describe("OrderManager", () => {
 
   test("debe deserializar órdenes correctamente", () => {
     const data = [
-      { action: "BUY", symbol: "BTC", name: "Bitcoin", price: 80000, type: "CRYPTO" },
-      { action: "SELL", symbol: "ETH", name: "Ethereum", price: 3500, type: "CRYPTO" },
+      {
+        action: "BUY",
+        symbol: "BTC",
+        name: "Bitcoin",
+        price: 80000,
+        type: "CRYPTO",
+      },
+      {
+        action: "SELL",
+        symbol: "ETH",
+        name: "Ethereum",
+        price: 3500,
+        type: "CRYPTO",
+      },
     ];
     orderManager.deserialize(data);
     expect(orderManager.hasOrders()).toBe(true);
@@ -72,7 +109,12 @@ describe("OrderManager", () => {
   });
 
   test("debe manejar deserialización con datos no-array", () => {
-    orderManager.addOrder({ action: "BUY", symbol: "BTC", name: "Bitcoin", price: 80000 });
+    orderManager.addOrder({
+      action: "BUY",
+      symbol: "BTC",
+      name: "Bitcoin",
+      price: 80000,
+    });
     orderManager.deserialize(null);
     expect(orderManager.hasOrders()).toBe(true); // No debe cambiar
 
@@ -96,7 +138,7 @@ describe("OrderManager", () => {
     ];
     orderManager.deserialize(dataIncompleta);
     const orders = orderManager.getOrders();
-    
+
     expect(orders[0].action).toBe("BUY"); // valor por defecto
     expect(orders[0].symbol).toBe("BTC");
     expect(orders[0].name).toBe(""); // valor por defecto

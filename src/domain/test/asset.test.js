@@ -31,7 +31,7 @@ describe("Asset", () => {
 
   test("debe usar todos los setters correctamente", () => {
     const asset = new Asset("BTC", "Bitcoin", "CRYPTO", 50000);
-    
+
     asset.setSymbol("ETH");
     expect(asset.getSymbol()).toBe("ETH");
 

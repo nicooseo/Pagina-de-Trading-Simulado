@@ -1,185 +1,199 @@
 <!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Simulador simple para practicar operaciones de inversión."
+    />
+    <title>Simulador de inversiones</title>
+    <link rel="icon" href="./favicon.ico" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta
-    name="description"
-    content="Simulador simple para practicar operaciones de inversión."
-  />
-  <title>Simulador de inversiones</title>
-  <link rel="icon" href="./favicon.ico" />
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-    crossorigin="anonymous"
-  />
-  <link href="style.css" rel="stylesheet" />
-</head>
+  <body>
+    <!-- NAVBAR CON BOTÓN REINICIAR + TABS -->
+    <nav class="navbar navbar-expand shadow-sm">
+      <a class="navbar-brand ps-3 fw-semibold" href="#">
+        <span class="logo-dot"></span>
+        Simulador de inversiones
+      </a>
 
-<body>
-  <!-- NAVBAR CON BOTÓN REINICIAR + TABS -->
-  <nav class="navbar navbar-expand shadow-sm">
-    <a class="navbar-brand ps-3 fw-semibold" href="#">
-      <span class="logo-dot"></span>
-      Simulador de inversiones
-    </a>
+      <div class="ms-auto d-flex align-items-center gap-2 pe-3">
+        <!-- Botón para reiniciar el simulador -->
+        <button
+          id="btn-reset-simulator"
+          type="button"
+          class="btn btn-outline-danger btn-sm"
+        >
+          Reiniciar simulador
+        </button>
 
-    <div class="ms-auto d-flex align-items-center gap-2 pe-3">
-      <!-- Botón para reiniciar el simulador -->
-      <button
-        id="btn-reset-simulator"
-        type="button"
-        class="btn btn-outline-danger btn-sm"
+        <!-- Tabs -->
+        <div class="nav nav-pills" id="nav-tab" role="tablist">
+          <button
+            class="nav-link active me-2"
+            id="nav-add-country-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#nav-add-country"
+            type="button"
+            role="tab"
+            aria-controls="nav-add-country"
+            aria-selected="true"
+          >
+            Simular operación
+          </button>
+          <button
+            class="nav-link"
+            id="nav-countries-list-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#nav-countries-list"
+            type="button"
+            role="tab"
+            aria-controls="nav-countries-list"
+            aria-selected="false"
+          >
+            Cartera e historial
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="tab-content" id="nav-tabContent">
+      <!-- TAB 1: PANTALLA DE INICIO / BIENVENIDA -->
+      <div
+        class="tab-pane fade show active"
+        id="nav-add-country"
+        role="tabpanel"
+        aria-labelledby="nav-add-country-tab"
       >
-        Reiniciar simulador
-      </button>
+        <div class="row justify-content-end px-4 mt-3" style="width: 100%">
+          <div class="col-12 col-lg-4" id="alerts"></div>
+        </div>
 
-      <!-- Tabs -->
-      <div class="nav nav-pills" id="nav-tab" role="tablist">
-        <button
-          class="nav-link active me-2"
-          id="nav-add-country-tab"
-          data-bs-toggle="tab"
-          data-bs-target="#nav-add-country"
-          type="button"
-          role="tab"
-          aria-controls="nav-add-country"
-          aria-selected="true"
-        >
-          Simular operación
-        </button>
-        <button
-          class="nav-link"
-          id="nav-countries-list-tab"
-          data-bs-toggle="tab"
-          data-bs-target="#nav-countries-list"
-          type="button"
-          role="tab"
-          aria-controls="nav-countries-list"
-          aria-selected="false"
-        >
-          Cartera e historial
-        </button>
-      </div>
-    </div>
-  </nav>
+        <div class="container shadow bg-white rounded-4 sim-card mt-2">
+          <div class="row g-0">
+            <!-- Panel visual / Hero -->
+            <div
+              class="col-md-5 p-0 hero-panel rounded-start-4 d-flex align-items-center"
+            >
+              <div class="hero-content p-4">
+                <span class="hero-badge">Simulación de inversiones</span>
+                <h2 class="hero-title mt-3">
+                  Practicá operaciones sin afectar tu dinero real
+                </h2>
+                <p class="hero-text mt-2">
+                  Usá una cuenta virtual para realizar compras y ventas de
+                  activos, ver tu cartera y analizar un historial de operaciones
+                  en un entorno sencillo.
+                </p>
+                <ul class="hero-list mt-3">
+                  <li>
+                    ✅ Explorá un listado de activos con precios simulados.
+                  </li>
+                  <li>
+                    ✅ Registrá compras y ventas para ver cómo se mueve tu
+                    cartera.
+                  </li>
+                  <li>
+                    ✅ Consultá tu historial de operaciones en todo momento.
+                  </li>
+                </ul>
+              </div>
+            </div>
 
-  <div class="tab-content" id="nav-tabContent">
-    <!-- TAB 1: PANTALLA DE INICIO / BIENVENIDA -->
-    <div
-      class="tab-pane fade show active"
-      id="nav-add-country"
-      role="tabpanel"
-      aria-labelledby="nav-add-country-tab"
-    >
-      <div class="row justify-content-end px-4 mt-3" style="width: 100%">
-        <div class="col-12 col-lg-4" id="alerts"></div>
-      </div>
-
-      <div class="container shadow bg-white rounded-4 sim-card mt-2">
-        <div class="row g-0">
-          <!-- Panel visual / Hero -->
-          <div class="col-md-5 p-0 hero-panel rounded-start-4 d-flex align-items-center">
-            <div class="hero-content p-4">
-              <span class="hero-badge">Simulación de inversiones</span>
-              <h2 class="hero-title mt-3">
-                Practicá operaciones sin afectar tu dinero real
-              </h2>
-              <p class="hero-text mt-2">
-                Usá una cuenta virtual para realizar compras y ventas de activos,
-                ver tu cartera y analizar un historial de operaciones en un entorno sencillo.
+            <!-- Panel derecho: Acceso al simulador -->
+            <div class="col-md-7 pt-3 px-4 py-4 login-panel">
+              <h1 class="title mb-2">Comenzar a usar el simulador</h1>
+              <p class="subtitle">
+                Ingresá al simulador de trading para operar con distintos
+                activos, ver tu saldo virtual, revisar posiciones e historial en
+                una misma pantalla.
               </p>
-              <ul class="hero-list mt-3">
-                <li>✅ Explorá un listado de activos con precios simulados.</li>
-                <li>✅ Registrá compras y ventas para ver cómo se mueve tu cartera.</li>
-                <li>✅ Consultá tu historial de operaciones en todo momento.</li>
+
+              <div class="d-grid d-sm-flex justify-content-sm-start mt-4">
+                <a
+                  href="trade.html"
+                  class="btn btn-primary px-4 py-2 fw-semibold"
+                  role="button"
+                >
+                  🚀 Ingresar al simulador
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: INFORMACIÓN Y GUÍA -->
+      <div
+        class="tab-pane fade"
+        id="nav-countries-list"
+        role="tabpanel"
+        aria-labelledby="nav-countries-list-tab"
+      >
+        <div class="container mt-4 mb-5">
+          <div class="shadow bg-white rounded-4 p-4 sim-card">
+            <h1 class="title mb-3">ℹ️ Guía del Simulador</h1>
+            <p class="subtitle">
+              En la pantalla principal del simulador encontrarás tres secciones
+              clave:
+            </p>
+
+            <div class="mt-4">
+              <h5 class="mb-2">📊 1. Listado de Activos</h5>
+              <p class="text-muted">
+                Panel izquierdo donde se muestran distintos instrumentos
+                (criptomonedas) con su precio simulado actual. Cada activo tiene
+                botones para
+                <strong>Comprar</strong> o <strong>Vender</strong>.
+              </p>
+
+              <h5 class="mb-2 mt-4">💼 2. Resumen de Cuenta</h5>
+              <p class="text-muted">
+                Sección central que muestra tu saldo disponible, valor total de
+                tu cartera, y un panel para
+                <strong>comparar hasta 2 activos</strong> en tiempo real.
+              </p>
+
+              <h5 class="mb-2 mt-4">📈 3. Posiciones e Historial</h5>
+              <p class="text-muted">Columna derecha con dos sub-secciones:</p>
+              <ul class="text-muted">
+                <li>
+                  <strong>Mis Posiciones:</strong> lista de activos que posees,
+                  con cantidad, precio promedio y P&L (ganancia/pérdida).
+                </li>
+                <li>
+                  <strong>Historial:</strong> todas tus operaciones (compras,
+                  ventas, depósitos, retiros) con opción de exportar a CSV.
+                </li>
               </ul>
             </div>
-          </div>
 
-          <!-- Panel derecho: Acceso al simulador -->
-          <div class="col-md-7 pt-3 px-4 py-4 login-panel">
-            <h1 class="title mb-2">Comenzar a usar el simulador</h1>
-            <p class="subtitle">
-              Ingresá al simulador de trading para operar con distintos activos,
-              ver tu saldo virtual, revisar posiciones e historial en una misma pantalla.
-            </p>
-
-            <div class="d-grid d-sm-flex justify-content-sm-start mt-4">
-              <a
-                href="trade.html"
-                class="btn btn-primary px-4 py-2 fw-semibold"
-                role="button"
-              >
-                🚀 Ingresar al simulador
-              </a>
+            <div class="alert alert-info mt-4">
+              <strong>💡 Tip:</strong> Toda la información se actualiza en
+              tiempo real. El objetivo es ver el impacto inmediato de cada
+              operación y mantener un registro ordenado de tus transacciones.
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: INFORMACIÓN Y GUÍA -->
-    <div
-      class="tab-pane fade"
-      id="nav-countries-list"
-      role="tabpanel"
-      aria-labelledby="nav-countries-list-tab"
-    >
-      <div class="container mt-4 mb-5">
-        <div class="shadow bg-white rounded-4 p-4 sim-card">
-          <h1 class="title mb-3">ℹ️ Guía del Simulador</h1>
-          <p class="subtitle">
-            En la pantalla principal del simulador encontrarás tres secciones clave:
-          </p>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
 
-          <div class="mt-4">
-            <h5 class="mb-2">📊 1. Listado de Activos</h5>
-            <p class="text-muted">
-              Panel izquierdo donde se muestran distintos instrumentos (criptomonedas)
-              con su precio simulado actual. Cada activo tiene botones para
-              <strong>Comprar</strong> o <strong>Vender</strong>.
-            </p>
-
-            <h5 class="mb-2 mt-4">💼 2. Resumen de Cuenta</h5>
-            <p class="text-muted">
-              Sección central que muestra tu saldo disponible, valor total de tu cartera,
-              y un panel para <strong>comparar hasta 2 activos</strong> en tiempo real.
-            </p>
-
-            <h5 class="mb-2 mt-4">📈 3. Posiciones e Historial</h5>
-            <p class="text-muted">
-              Columna derecha con dos sub-secciones:
-            </p>
-            <ul class="text-muted">
-              <li><strong>Mis Posiciones:</strong> lista de activos que posees, con cantidad,
-              precio promedio y P&L (ganancia/pérdida).</li>
-              <li><strong>Historial:</strong> todas tus operaciones (compras, ventas, depósitos,
-              retiros) con opción de exportar a CSV.</li>
-            </ul>
-          </div>
-
-          <div class="alert alert-info mt-4">
-            <strong>💡 Tip:</strong> Toda la información se actualiza en tiempo real.
-            El objetivo es ver el impacto inmediato de cada operación y mantener
-            un registro ordenado de tus transacciones.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"
-  ></script>
-
-  <!-- main.js puede quedarse; es defensivo y no rompe si ciertos elementos no existen -->
-  <script src="main.js" type="module"></script>
-</body>
-
+    <!-- main.js puede quedarse; es defensivo y no rompe si ciertos elementos no existen -->
+    <script src="main.js" type="module"></script>
+  </body>
 </html>

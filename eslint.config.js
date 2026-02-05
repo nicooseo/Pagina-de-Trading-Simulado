@@ -24,4 +24,12 @@ export default defineConfig([
     },
     extends: [js.configs.recommended],
   },
+  {
+    files: ["**/*.test.js"],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+      },
+    },
+  },
 ]);

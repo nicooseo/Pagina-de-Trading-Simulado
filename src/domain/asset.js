@@ -43,7 +43,11 @@ export class Asset {
       throw new Error("El símbolo y el nombre del activo no pueden ser vacíos");
     }
 
-    if (this.getPrice() === undefined || this.getPrice() === null || this.getPrice() <= 0) {
+    if (
+      this.getPrice() === undefined ||
+      this.getPrice() === null ||
+      this.getPrice() <= 0
+    ) {
       throw new Error("El precio del activo debe ser mayor a 0");
     }
 
